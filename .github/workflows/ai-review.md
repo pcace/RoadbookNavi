@@ -43,6 +43,9 @@ engine:
 # This keeps budgeting active for new/free providers; it is not their bill.
 models:
   default-ai-credits-pricing: { input: 3, output: 15 }
+features:
+  # The configured OpenRouter model cannot reliably produce the bundled detector's verdict.
+  gh-aw-detection: false
 network:
   allowed: [defaults, openrouter.ai]
 tools:
@@ -104,7 +107,7 @@ pre-agent-steps:
       git fetch --no-tags --no-recurse-submodules origin "$REVIEW_BASE" "$REVIEW_HEAD"
       mkdir -p /tmp/gh-aw/repository
       git archive --worktree-attributes "$REVIEW_HEAD" | tar -x -C /tmp/gh-aw/repository
-      git diff --no-ext-diff --no-textconv "$REVIEW_BASE...$REVIEW_HEAD" -- > /tmp/gh-aw/pr.diff
+      git diff --stat --patch --no-ext-diff --no-textconv "$REVIEW_BASE...$REVIEW_HEAD" -- > /tmp/gh-aw/pr.diff
 safe-outputs:
   needs: [context]
   env:
