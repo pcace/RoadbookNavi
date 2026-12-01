@@ -79,7 +79,9 @@ mcp-scripts:
       return {threads: threads.comments, comments: comments.comments,
         filtered: threads.filtered + comments.filtered};
 checkout:
-  ref: ${{ needs.context.outputs.head }}
+  # With no PR payload, checkout falls back to the triggering default-branch SHA.
+  ref: ${{ github.event.pull_request.base.sha }}
+  pull-request: false
   fetch-depth: 0
 steps:
   - name: Install Pi search tools
@@ -91,17 +93,22 @@ steps:
       cp /usr/bin/rg /tmp/gh-aw/pi-agent-dir/bin/rg
 pre-agent-steps:
   - name: Export the exact review snapshot and complete diff
+    shell: bash
     env:
       REVIEW_HEAD: ${{ needs.context.outputs.head }}
       REVIEW_BASE: ${{ needs.context.outputs.base }}
-    # gh-aw restores .github/.pi from the base for trusted automation. Review a
-    # separate Git export so those protected files still show their PR contents.
+    # Keep agents and host tooling on the trusted checkout. Fetch the reviewed
+    # commits by SHA and expose the PR tree only as a separate data snapshot.
     run: |
+      [[ "$REVIEW_HEAD" =~ ^[0-9a-f]{40}$ && "$REVIEW_BASE" =~ ^[0-9a-f]{40}$ ]]
+      git fetch --no-tags --no-recurse-submodules origin "$REVIEW_BASE" "$REVIEW_HEAD"
       mkdir -p /tmp/gh-aw/repository
-      git archive "$REVIEW_HEAD" | tar -x -C /tmp/gh-aw/repository
-      git diff --no-ext-diff --no-textconv "$REVIEW_BASE...$REVIEW_HEAD" > /tmp/gh-aw/pr.diff
+      git archive --worktree-attributes "$REVIEW_HEAD" | tar -x -C /tmp/gh-aw/repository
+      git diff --no-ext-diff --no-textconv "$REVIEW_BASE...$REVIEW_HEAD" -- > /tmp/gh-aw/pr.diff
 safe-outputs:
   needs: [context]
+  env:
+    REVIEW_NUMBER: ${{ needs.context.outputs.number }}
   create-pull-request-review-comment:
     target: ${{ needs.context.outputs.number }}
     commit-id: ${{ needs.context.outputs.head }}
@@ -117,8 +124,12 @@ safe-outputs:
       # Custom scripts accept one output per run; keep all replies in that batch.
       # The publication guard resolves node IDs before the native handler runs.
       script: |
+        const target = process.env.REVIEW_NUMBER;
+        if (!/^[1-9]\d*$/.test(String(target))) {
+          return { success: false, error: 'Missing or invalid review PR number.' };
+        }
         const publish = await require('./reply_to_pr_review_comment.cjs').main({
-          target: '${{ needs.context.outputs.number }}', max: 20
+          target, max: 20
         });
         for (const reply of JSON.parse(item.replies)) {
           const result = await publish(reply, resolvedTemporaryIds);
