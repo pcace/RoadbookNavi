@@ -33,9 +33,9 @@ release. Beta releases never replace those downloads.
 
 ## Release notes and versions
 
-The release toolchain uses Semantic Release 26 beta, commit-analyzer 14 beta,
+The release toolchain uses Semantic Release 26, commit-analyzer 14 beta,
 and release-notes-generator 15 beta to support Conventional Commits preset 10
-and changelog writer 9. These upstream versions require Node.js 24.15 or newer.
+and changelog writer 9. Run the release tooling with Node.js 26.13 or newer.
 `pnpm test:release` exercises commit analysis, release-note generation and the
 version-PR lifecycle against local Git repositories that reject automated branch
 updates. It does not publish GitHub releases.
