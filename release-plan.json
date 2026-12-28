@@ -1,8 +1,8 @@
 {
   "branch": "main",
-  "sourceHead": "7ebd70440fa3221359641463e172b31f955d5a57",
-  "version": "1.41.1",
-  "tag": "v1.41.1",
-  "changelogBase": "4be0891bcfe24d16255a3fb39e25e66286c37a45",
-  "notes": "## [1.41.1](https://github.com/pcace/RoadbookNavi/compare/v1.41.0...v1.41.1) (2026-11-09)\n\n### Bug fixes\n\n* keep iPhone roadbook controls clear of browser bars ([e83280a](https://github.com/pcace/RoadbookNavi/commit/e83280ab0b817e0a47265637a750d05ddde88eac))\n* move help below downloads and open translated guides ([3a4c4ab](https://github.com/pcace/RoadbookNavi/commit/3a4c4ab6cf1099f7ca3eafc5217b3afbe2bd9a6b))\n* remove the empty strip below iPhone controls ([9a66390](https://github.com/pcace/RoadbookNavi/commit/9a66390dbaa0837d3e0768dd16d1eeb2413ecf5e))\n* restore the planner after the iOS keyboard closes ([37b14fd](https://github.com/pcace/RoadbookNavi/commit/37b14fdf8c42c025ca541e045f8a07ae6bda7e86))\n"
+  "sourceHead": "543c823e7857453339c14104c239481c9872e18c",
+  "version": "1.42.0",
+  "tag": "v1.42.0",
+  "changelogBase": "058db07f04860990cbc5bd066d8080feb0b505ba",
+  "notes": "## [1.42.0](https://github.com/pcace/RoadbookNavi/compare/v1.41.1...v1.42.0) (2026-12-28)\n\n### New features\n\n* import and export OpenRally GPX roadbooks ([#113](https://github.com/pcace/RoadbookNavi/issues/113)) ([543c823](https://github.com/pcace/RoadbookNavi/commit/543c823e7857453339c14104c239481c9872e18c))\n\n### Build and dependencies\n\n* move native releases to macOS 15 runners ([bc9df10](https://github.com/pcace/RoadbookNavi/commit/bc9df104f5ce0df59f226f9e218999e43a0229cd))\n"
 }

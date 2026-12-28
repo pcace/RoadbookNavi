@@ -1,3 +1,13 @@
+## [1.42.0](https://github.com/pcace/RoadbookNavi/compare/v1.41.1...v1.42.0) (2026-12-28)
+
+### New features
+
+- import and export OpenRally GPX roadbooks ([#113](https://github.com/pcace/RoadbookNavi/issues/113)) ([543c823](https://github.com/pcace/RoadbookNavi/commit/543c823e7857453339c14104c239481c9872e18c))
+
+### Build and dependencies
+
+- move native releases to macOS 15 runners ([bc9df10](https://github.com/pcace/RoadbookNavi/commit/bc9df104f5ce0df59f226f9e218999e43a0229cd))
+
 ## [1.41.1](https://github.com/pcace/RoadbookNavi/compare/v1.41.0...v1.41.1) (2026-11-09)
 
 ### Bug fixes
