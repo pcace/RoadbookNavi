@@ -1,0 +1,18 @@
+{
+  "large": "OpenRally unterstützt Dateien bis 25 MB mit bis zu 20.000 Einträgen.",
+  "xml": "Ungültiges oder unsicheres GPX-1.1-Dokument.",
+  "version": "Unbekannte oder gemischte OpenRally-Versionen. Verwende Cross-Country 1.0.2 oder eine kompatible 1.0.3-Datei.",
+  "units": "Die Distanzangabe hat keine bekannte Einheit.",
+  "empty": "Ein fertiges Roadbook mit mindestens einem Eintrag ist erforderlich.",
+  "track": "Gib einen durchgehenden GPX-Track an oder lasse ihn weg. Prüfe die Trackpunkte.",
+  "entry": "Eintrag {{row}} · {{reason}}",
+  "position": "Prüfe die Wegpunktkoordinaten. Platzhalter eignen sich nicht für die Navigation.",
+  "distance": "Prüfe die Kilometerstände. Jeder Eintrag braucht eine eindeutige, steigende Distanz ohne Reset.",
+  "drawing": "Die Zeichnung ist ungültig, extern oder enthält nicht unterstützte Elemente. Bette SVG, PNG oder JPEG ein.",
+  "field": "Das OpenRally-Feld „{{field}}“ ist ungültig oder wird nicht unterstützt.",
+  "controls": "Kontrollhinweise vor der Fahrt prüfen. Keine Zeitnahme, Wertung oder Geschwindigkeitsüberwachung. Wegpunktkoordinaten sind sichtbar.",
+  "missing": "Einträge ohne Tulpe · {{count}}",
+  "statute": "Die Distanzen werden metrisch angezeigt.",
+  "metadata": "Zusätzliche Metadaten bleiben in der Datei erhalten und werden nicht angezeigt.",
+  "longNote": "Lange Notizen können im PDF gekürzt sein. Original vor der Fahrt vergleichen."
+}

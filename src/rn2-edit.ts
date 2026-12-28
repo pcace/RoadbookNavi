@@ -1,6 +1,7 @@
 import { distance, point } from '@turf/turf';
 import type { Project, Waypoint, Entry } from './model';
 import { importRn2 } from './rn2';
+import i18n from './ui/i18n';
 
 // Also exposes all tulips in projects imported before editable RN2 support.
 export const editableWaypoints = (p: Project): Waypoint[] =>
@@ -93,6 +94,19 @@ export function retainedRn2Entries(
 }
 
 export function updateLocalProject(previous: Project, body: any): Project {
+  if (previous.openRally) {
+    if (Object.keys(body).some(key => key !== 'name'))
+      throw new Error(i18n.t('errors.openRallyReadOnly'));
+    const name = body.name ?? previous.name;
+    if (typeof name !== 'string' || !name.trim() || name.length > 300)
+      throw new Error(i18n.t('errors.openRallyName'));
+    return {
+      ...previous,
+      name,
+      revision: previous.revision + 1,
+      updatedAt: new Date().toISOString(),
+    };
+  }
   const waypoints =
     body.waypoints || body.points || editableWaypoints(previous);
   const changed =

@@ -23,6 +23,8 @@ interface RouteItemProps {
   loadingText?: string;
   onLoadAndNavigate: () => void;
   onEdit: () => void;
+  onRename: () => void;
+  onPlanningCopy: () => void;
   onExport: () => void;
   onDelete: () => void;
 }
@@ -33,6 +35,8 @@ const RouteItem: React.FC<RouteItemProps> = ({
   loadingText,
   onLoadAndNavigate,
   onEdit,
+  onRename,
+  onPlanningCopy,
   onExport,
   onDelete,
 }) => {
@@ -41,6 +45,15 @@ const RouteItem: React.FC<RouteItemProps> = ({
   const textColor = useColorModeValue('gray.700', 'gray.300');
   const routeNameColor = useColorModeValue('gray.800', 'gray.100');
   const routeItemBg = useColorModeValue('gray.50', 'gray.700');
+
+  const distanceKm =
+    route.isOpenRally && route.distance_m != null
+      ? route.distance_m / 1000
+      : route.cached_brouterTrack_data
+        ? Math.round(
+            length(route.cached_brouterTrack_data, { units: 'kilometers' })
+          )
+        : null;
 
   return (
     <Box
@@ -90,14 +103,13 @@ const RouteItem: React.FC<RouteItemProps> = ({
                 <strong>{route.total_turns}</strong>
               </Text>
             )}
-            {route.cached_brouterTrack_data && (
+            {distanceKm !== null && (
               <Text>
                 {t('routeBuilder:labels.distance')}:{' '}
                 <strong>
-                  {Math.round(
-                    length(route.cached_brouterTrack_data, {
-                      units: 'kilometers',
-                    })
+                  {distanceKm.toLocaleString(
+                    languageLocale(i18n.resolvedLanguage),
+                    { maximumFractionDigits: 3 }
                   )}{' '}
                   km
                 </strong>
@@ -135,9 +147,22 @@ const RouteItem: React.FC<RouteItemProps> = ({
             <Portal>
               <Menu.Positioner>
                 <Menu.Content>
-                  <Menu.Item value="edit" onClick={onEdit}>
-                    {t('routeBuilder:labels.edit')}
-                  </Menu.Item>
+                  {route.isOpenRally ? (
+                    <>
+                      <Menu.Item value="rename" onClick={onRename}>
+                        {t('routeBuilder:actions.renameRoute')}
+                      </Menu.Item>
+                      {route.cached_brouterTrack_data && (
+                        <Menu.Item value="plan-copy" onClick={onPlanningCopy}>
+                          {t('routeBuilder:actions.planCopy')}
+                        </Menu.Item>
+                      )}
+                    </>
+                  ) : (
+                    <Menu.Item value="edit" onClick={onEdit}>
+                      {t('routeBuilder:labels.edit')}
+                    </Menu.Item>
+                  )}
                   <Menu.Item value="export" onClick={onExport}>
                     {t('routeBuilder:labels.export')}
                   </Menu.Item>

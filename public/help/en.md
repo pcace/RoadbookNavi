@@ -8,8 +8,8 @@ Plan a trip, turn it into a roadbook and take it on your motorcycle, in your car
 - **I want a different name:** [Rename a roadbook](#rename-a-roadbook).
 - **I want to remove a roadbook:** [Delete a roadbook](#delete-a-roadbook).
 - **I need a file to take with me:** [Export a roadbook](#export-a-roadbook).
-- **Someone sent me a GPX file:** [Use a GPX template](#use-a-gpx-template).
-- **Someone sent me an RN2 file:** [Open a roadbook you received](#open-a-roadbook-you-received).
+- **I received a GPX track to plan from.** [Use a GPX template](#use-a-gpx-template).
+- **I received an OpenRally GPX or RN2 roadbook.** [Open a roadbook you received](#open-a-roadbook-you-received).
 - **I am ready to ride:** [Prepare for a trip](#prepare-for-a-trip).
 - **Something is wrong:** [Solve a problem](#solve-a-problem).
 
@@ -43,6 +43,8 @@ _This saves a project in the app. Exporting a file is a separate step._
 
 **Example:** Change “Eifel: Adenau – Nürburg” to “Eifel: Sunday ride”.
 
+For an imported OpenRally book, use **Routes List → Options → Rename**. For a route in the planner, follow these steps.
+
 1. Open **Route Planning**.
 2. Choose your saved project under **Select Roadbook**.
 3. Open the small **Roadbook Actions** cog beside the selection.
@@ -59,7 +61,9 @@ _This changes the project name in the app. Previously exported files keep their 
 
 **Example:** You no longer need an old test route.
 
-If you might want it again, [export an RN2 backup first](#export-a-roadbook).
+If you might want it again, [export a backup first](#export-a-roadbook).
+
+Use **Options → Delete** in **Routes List** for an imported OpenRally file. This removes the project immediately. For projects in the planner, follow these steps.
 
 1. Open **Route Planning**.
 2. Select the roadbook you want to remove.
@@ -69,7 +73,7 @@ If you might want it again, [export an RN2 backup first](#export-a-roadbook).
 
 [![Delete dialog: arrow 1 points to the selected roadbook at the top left and arrow 2 to Delete.](images/delete-small.jpg)](images/delete.jpg)
 
-> There is no recycle bin. **Routes List → Options → Delete** currently removes the project immediately, without another confirmation dialog. Exported files on your device are not deleted.
+> There is no recycle bin. Deleting a project leaves exported files on your device intact.
 
 ## Export a roadbook
 
@@ -84,17 +88,23 @@ If you might want it again, [export an RN2 backup first](#export-a-roadbook).
 
 [![Routes List: arrow 1 points to Load & Navigate, arrow 2 to the export icon and arrow 3 to Options.](images/library-small.jpg)](images/library.jpg)
 
-[![Export dialog with RN2, A5 PDF, roll PDF, GPX and GeoJSON. Arrows point to the format choices and Export.](images/export-small.jpg)](images/export.jpg)
+[![Export dialog with OpenRally, RN2, A5 PDF, roll PDF, GPX and GeoJSON. Arrows point to the format choices and Export.](images/export-small.jpg)](images/export.jpg)
 
-| I want to …                                                     | Choose                         |
-| --------------------------------------------------------------- | ------------------------------ |
-| Back up a roadbook or open it in RoadbookNavi on another device | **RallyNavigator (\*.rn2)**    |
-| Print individual pages                                          | **PDF (\*.pdf, A5 Portrait)**  |
-| Use a continuous paper roll                                     | **PDF (\*.pdf, endless roll)** |
-| Use the track in another mapping or navigation app              | **GPX Track (\*.gpx)**         |
-| Use the track in a program that supports GeoJSON                | **GeoJSON (\*.geojson)**       |
+| I want to …                                                            | Choose                          |
+| ---------------------------------------------------------------------- | ------------------------------- |
+| Share a finished roadbook with its entries and drawings                | **OpenRally (\*.gpx)**          |
+| Save the exact OpenRally file I received, including its original title | **Original OpenRally (\*.gpx)** |
+| Back up a planned route or an imported RN2 project                     | **RallyNavigator (\*.rn2)**     |
+| Print individual pages                                                 | **PDF (\*.pdf, A5 Portrait)**   |
+| Use a continuous paper roll                                            | **PDF (\*.pdf, endless roll)**  |
+| Use the track in another mapping or navigation app                     | **GPX Track (\*.gpx)**          |
+| Use the track in a program that supports GeoJSON                       | **GeoJSON (\*.geojson)**        |
 
-**RN2** contains roadbook entries and drawings. **GPX and GeoJSON** contain the track, rather than the complete roadbook. **PDF** is for reading or printing.
+**OpenRally** includes the track by default when available. Clear **Include GPS track** to share only the roadbook and its waypoints. New roadbooks and RN2 conversions use OpenRally Cross-Country 1.0.2 in kilometres. An imported OpenRally book keeps its format and uses the current project name on export. Choose **Original OpenRally** for an unchanged copy.
+
+**GPX Track** and **GeoJSON** export only the track. Both options require a track. **PDF** is for reading or printing.
+
+> Before sharing, remember that even an OpenRally file without a track reveals waypoint coordinates. Anyone with the file can read them.
 
 For an A5 PDF, choose an appropriate paper size and check the print preview. A roll PDF needs print settings that suit your printer and roll.
 
@@ -209,23 +219,29 @@ These figures depend on available map data. Missing surface information may be e
 
 [![GPX template: the arrow points to Import GPX Template in the planner.](images/gpx-small.jpg)](images/gpx.jpg)
 
-> GPX is a template. The app simplifies the track, extracts waypoints and calculates their connections again. Your roadbook can therefore differ from the original track. Check the route before saving.
+> The planner simplifies the track, extracts waypoints and calculates the connections again. Check the route before saving.
 
-Import GPX in the **planner**. **Open (.rn2)** in Routes List is for RN2 roadbooks.
+For a finished [OpenRally GPX roadbook](#open-a-roadbook-you-received), use **Routes List** to keep its entries and distances.
 
 ## Open a roadbook you received
 
-1. Save the **.rn2** file on your device.
+1. Save the OpenRally **.gpx** or **.rn2** file on your device.
 2. Open **Routes List**.
-3. Choose **Open (.rn2)** and select the file.
-4. Read the import notice and confirm.
+3. Choose **Open (.rn2, .gpx)** and select the file.
+4. Check the import details and any warnings before confirming.
 5. Open the imported project with **Load & Navigate**.
 
-[![RN2 import: the arrow points to Open (.rn2) in Routes List.](images/import-small.jpg)](images/import.jpg)
+**OpenRally GPX.** The app opens the entries in file order without recalculating the route. It supports OpenRally Cross-Country 1.0.2 and compatible 1.0.3 files with continuous distances and an optional track. A distance reset can prevent import. Mile values appear in metric units. Drawings and CAP may be missing in the source.
+
+You can navigate, print and rename the book. Direct route editing and RN2 export are unavailable. Compare the entries with the original before riding. The app does not monitor speed, enforce time controls or score the event.
+
+If the file contains a track, **Options → Create planning copy** starts a separate route. The planner simplifies the track and recalculates it using the default profile. Imported entries and drawings stay in the original book.
+
+[![OpenRally and RN2 import in Routes List. The arrow points to the button for opening a roadbook.](images/import-small.jpg)](images/import.jpg)
 
 RN2 version 4 is supported. Known symbols and embedded images are retained. Unavailable symbols may appear as names or replacement drawings. External image references are not downloaded.
 
-**Compare with the original before riding:** Manual RN2 distance corrections and smart tags are not currently evaluated. Displayed distances come from the GPS track.
+**Compare with the original before riding or converting RN2 to OpenRally.** The app uses distances from the GPS track. Manual RN2 distance corrections and smart tags are currently ignored.
 
 Unchanged original drawings are retained in RN2 exchange. If you change an imported route, affected intersection drawings may be regenerated. Export a backup first and keep the received original file.
 
@@ -350,16 +366,16 @@ In **Routes List**, filter by name and sort by date, name or length. Date means 
 
 Projects stay on this device. Web projects also belong to this particular browser and website. A roadbook-view link does not transfer a project to another device.
 
-**Back up regularly:** Export important roadbooks as **RN2** and keep the files elsewhere, such as in your own file backup. Private browsing and clearing website data can remove web projects. Use RN2 backups before removing app data or changing devices.
+**Back up regularly.** Export important projects as **RN2** or **OpenRally** and keep the files elsewhere. Keep the original file for imported books. Private browsing and clearing website data can remove web projects. Back up before removing app data or changing devices.
 
 ## Take a roadbook to another device
 
 **Example:** Plan on your laptop and ride with your Android phone.
 
-1. Export the finished roadbook as **RN2** on the laptop.
+1. Export the finished roadbook as **OpenRally** or **RN2** on the laptop.
 2. Transfer the file to your phone using your preferred file transfer method or personal storage.
 3. Open RoadbookNavi on the phone.
-4. Import using **Routes List → Open (.rn2)**.
+4. Import using **Routes List → Open (.rn2, .gpx)**.
 5. Open it once with **Load & Navigate**.
 6. Complete the offline check before travelling.
 
@@ -406,7 +422,7 @@ Clear data at home with a connection so required content can be downloaded again
 
 In the installed app, open **Settings → About → Check for Updates**. If an update exists, **Download New Version** opens its download page. Download and install the correct package; the button does not install it automatically.
 
-Reload the web version with a connection to update it. Export important projects as RN2 backups first.
+Reload the web version with a connection to update it. Back up important roadbooks first.
 
 For a report, note the device, operating system, browser or app version and steps to reproduce. Find the displayed version under **Settings → About**. Use [GitHub Issues](https://github.com/pcace/RoadbookNavi/issues) for problems or suggestions. Remove personal details from screenshots or files you upload publicly.
 
@@ -436,11 +452,11 @@ Check that there are at least two points on suitable roads. Move a problematic p
 
 ### The roadbook stays blank or reports a PDF error
 
-Wait for creation to finish, then open the saved project again from Routes List. If necessary, clear only **Roadbook Previews** under **Settings → App** and reopen with a connection. Export important projects as RN2 before trying more extensive recovery steps.
+Wait for creation to finish, then open the saved project again from Routes List. If necessary, clear only **Roadbook Previews** under **Settings → App** and reopen with a connection. Back up important projects before trying more extensive recovery steps.
 
 ### My roadbook is missing on another device
 
-Libraries are not synchronised. Export an RN2 file from the original device and import it on the second. Copying a link is not sufficient.
+Libraries are not synchronised. Export an OpenRally or RN2 file from the original device and import it on the second. Copying a link is not sufficient.
 
 ### I cannot find my exported file
 

@@ -50,7 +50,12 @@
     "routeDuplicateError": "Could not duplicate roadbook",
     "importFailed": "Import failed",
     "exportFailed": "Export failed",
-    "gpxImportFailed": "GPX import failed"
+    "gpxImportFailed": "GPX import failed",
+    "plainGpx": "This GPX file has no OpenRally data. Import it as a GPX template in the route planner.",
+    "openRallyInPlanner": "Open OpenRally files via “Open (.rn2, .gpx)” in the routes list to keep roadbook entries.",
+    "openRallyReadOnly": "You can only rename imported OpenRally roadbooks. If there is a track, you can create a planning copy from the routes list.",
+    "openRallyName": "Enter a name between 1 and 300 characters.",
+    "openRallyRn2": "Export this roadbook as OpenRally. RN2 cannot preserve all its original data."
   },
   "confirmations": {
     "deleteRoute": "Do you really want to delete the route \"{{name}}\"?\n\nAll cached data for this route will also be deleted.",
@@ -97,7 +102,7 @@
     "retry": "Try again"
   },
   "web": {
-    "notice": "Web beta: routing uses brouter.de and sends your waypoints and routing profile there. Projects stay in this browser; export RN2 files as a backup. New routes need internet. GPS navigation requires the app to remain visible.",
+    "notice": "Web beta. Routing sends your waypoints and routing profile to brouter.de. Projects stay in this browser. Back up OpenRally imports as OpenRally files and other projects as RN2. New routes need internet access. GPS navigation requires the app to stay visible.",
     "requestFailed": "The online service could not complete the request",
     "profileFailed": "BRouter could not load the routing profile",
     "unknownProfile": "The profile “{{profile}}” is not available in the web version. Choose a bundled profile.",
@@ -120,7 +125,12 @@
     "action": "Import",
     "success_one": "Imported {{name}} ({{count}} entry).",
     "success_other": "Imported {{name}} ({{count}} entries).",
-    "success_many": "Imported {{name}} ({{count}} entries)."
+    "success_many": "Imported {{name}} ({{count}} entries).",
+    "openRallyTitle": "Import OpenRally",
+    "openRallySummary": "OpenRally · {{name}} · Entries {{count}}",
+    "withTrack": "This file includes a GPS track.",
+    "noTrack": "This file has no GPS track.",
+    "checkBeforeRide": "Check the roadbook against the original before riding. Import?"
   },
   "mapPresets": {
     "liberty": "OSM · Liberty",

@@ -50,7 +50,12 @@
     "routeDuplicateError": "Impossible de dupliquer le roadbook",
     "importFailed": "Échec de l’importation",
     "exportFailed": "Échec de l’exportation",
-    "gpxImportFailed": "Échec de l’importation GPX"
+    "gpxImportFailed": "Échec de l’importation GPX",
+    "plainGpx": "Ce fichier GPX ne contient aucune donnée OpenRally. Importez-le comme modèle GPX dans le planificateur.",
+    "openRallyInPlanner": "Pour conserver les entrées du roadbook, utilisez « Ouvrir (.rn2, .gpx) » dans la liste des itinéraires pour vos fichiers OpenRally.",
+    "openRallyReadOnly": "Vous pouvez uniquement renommer un roadbook OpenRally importé. Si le fichier contient une trace, créez une copie de travail depuis la liste des itinéraires.",
+    "openRallyName": "Saisissez un nom de 1 à 300 caractères.",
+    "openRallyRn2": "Exportez ce roadbook au format OpenRally. Le format RN2 ne préserve pas toutes les données d’origine."
   },
   "confirmations": {
     "deleteRoute": "Voulez-vous vraiment supprimer l’itinéraire « {{name}} » ?\n\nToutes ses données en cache seront également supprimées.",
@@ -97,7 +102,7 @@
     "retry": "Réessayer"
   },
   "web": {
-    "notice": "Bêta web : le calcul d’itinéraire utilise brouter.de, qui reçoit vos points de passage et votre profil de routage. Les projets restent dans ce navigateur ; exportez des fichiers RN2 pour les sauvegarder. Les nouveaux itinéraires nécessitent Internet. La navigation GPS exige que l’application reste visible.",
+    "notice": "Bêta web. Le calcul d’itinéraire envoie vos points de passage et votre profil à brouter.de. Les projets restent dans ce navigateur. Sauvegardez les imports OpenRally au format OpenRally et les autres projets au format RN2. Les nouveaux itinéraires nécessitent Internet. Pour utiliser le GPS, gardez l’application visible.",
     "requestFailed": "Le service en ligne n’a pas pu traiter la demande",
     "profileFailed": "BRouter n’a pas pu charger le profil de routage",
     "unknownProfile": "Le profil « {{profile}} » n’est pas disponible dans la version web. Choisissez un profil fourni.",
@@ -120,7 +125,12 @@
     "action": "Importer",
     "success_one": "{{name}} importé ({{count}} case).",
     "success_other": "{{name}} importé ({{count}} cases).",
-    "success_many": "{{name}} importé ({{count}} cases)."
+    "success_many": "{{name}} importé ({{count}} cases).",
+    "openRallyTitle": "Importer un OpenRally",
+    "openRallySummary": "OpenRally · {{name}} · Entrées {{count}}",
+    "withTrack": "Ce fichier contient une trace GPS.",
+    "noTrack": "Ce fichier ne contient aucune trace GPS.",
+    "checkBeforeRide": "Vérifiez le roadbook par rapport à l’original avant de rouler. Importer ?"
   },
   "mapPresets": {
     "liberty": "OSM · Liberty",

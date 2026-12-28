@@ -50,7 +50,6 @@
     "edit": "Modifier",
     "export": "Exporter…",
     "exportRN2": "Exporter en RN2",
-    "openRn2": "Ouvrir (.rn2)",
     "save": "Enregistrer",
     "exporting": "Exportation…",
     "delete": "Supprimer",
@@ -81,7 +80,10 @@
     "details": "Détails",
     "noSurfaceData": "Aucune donnée de revêtement disponible.",
     "routeFallback": "Itinéraire {{id}}",
-    "duplicateName": "{{name}} – copie"
+    "duplicateName": "{{name}} – copie",
+    "openRoadbook": "Ouvrir (.rn2, .gpx)",
+    "openRallyOriginal": "OpenRally d’origine (*.gpx)",
+    "includeTrack": "Inclure la trace GPS"
   },
   "routeInfo": {
     "length": "Longueur",
@@ -146,7 +148,8 @@
     "hideSidebar": "Masquer le panneau latéral",
     "renameRoute": "Renommer",
     "duplicateRoute": "Dupliquer",
-    "revertChanges": "Annuler les modifications"
+    "revertChanges": "Annuler les modifications",
+    "planCopy": "Créer une copie de travail"
   },
   "states": {
     "routeCalculating": "Calcul de l’itinéraire…",
@@ -159,7 +162,12 @@
     "saveDescription": "Saisissez un nom pour le nouveau roadbook.",
     "renameTitle": "Renommer le roadbook",
     "deleteTitle": "Supprimer le roadbook",
-    "deleteDescription": "Voulez-vous vraiment supprimer ce roadbook ?"
+    "deleteDescription": "Voulez-vous vraiment supprimer ce roadbook ?",
+    "planCopy": "Le planificateur simplifie la trace et recalcule l’itinéraire avec votre profil par défaut. Le parcours peut varier. La copie ne reprend aucune entrée du roadbook d’origine. Le roadbook importé est conservé. Créer une copie ?",
+    "originalSource": "Le fichier d’origine contient les coordonnées GPS et toutes les données supplémentaires. Il conserve son titre initial même après un changement de nom.",
+    "shareOpenRally": "Le fichier contient des entrées de roadbook dont les coordonnées GPS sont visibles.",
+    "shareTrack": "La trace complète est incluse.",
+    "noTrack": "Aucune trace incluse."
   },
   "instructions": {
     "clickToAdd": "Cliquez sur la carte pour ajouter des points. Faites-les glisser pour modifier leur ordre. Un itinéraire nécessite au moins 2 points."

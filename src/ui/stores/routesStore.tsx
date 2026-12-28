@@ -22,6 +22,7 @@ export interface UserRoute {
   profile: string;
   cached_brouterTrack_data?: FeatureCollection<LineString>;
   total_turns?: number;
+  isOpenRally?: boolean;
   distance_m?: number | null;
   created_at: string;
   updated_at: string;

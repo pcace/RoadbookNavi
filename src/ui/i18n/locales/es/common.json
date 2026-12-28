@@ -50,7 +50,12 @@
     "routeDuplicateError": "No se ha podido duplicar el roadbook",
     "importFailed": "Error al importar",
     "exportFailed": "Error al exportar",
-    "gpxImportFailed": "Error al importar GPX"
+    "gpxImportFailed": "Error al importar GPX",
+    "plainGpx": "El archivo GPX no contiene datos OpenRally. Impórtalo como plantilla GPX en el planificador de rutas.",
+    "openRallyInPlanner": "Abre los archivos OpenRally desde «Abrir (.rn2, .gpx)» en la lista de rutas para conservar las entradas del roadbook.",
+    "openRallyReadOnly": "Solo puedes cambiar el nombre de los roadbooks OpenRally importados. Si incluyen un track, puedes crear una copia para planificar desde la lista de rutas.",
+    "openRallyName": "Escribe un nombre de entre 1 y 300 caracteres.",
+    "openRallyRn2": "Exporta este roadbook en formato OpenRally. RN2 no permite conservar todos los datos originales."
   },
   "confirmations": {
     "deleteRoute": "¿Quieres eliminar la ruta «{{name}}»?\n\nTambién se eliminarán todos sus datos en caché.",
@@ -97,7 +102,7 @@
     "retry": "Volver a intentar"
   },
   "web": {
-    "notice": "Beta web: el cálculo de rutas utiliza brouter.de, al que se envían tus puntos de paso y el perfil de ruta. Los proyectos se guardan en este navegador; exporta archivos RN2 como copia de seguridad. Las rutas nuevas necesitan Internet. La aplicación debe permanecer visible para la navegación GPS.",
+    "notice": "Beta web. El cálculo de rutas envía los puntos de paso y el perfil a brouter.de. Los proyectos se guardan en este navegador. Guarda una copia de los archivos OpenRally importados en formato OpenRally y de los demás proyectos en RN2. Crear rutas requiere Internet. Para navegar por GPS, mantén la aplicación visible.",
     "requestFailed": "El servicio en línea no ha podido completar la solicitud",
     "profileFailed": "BRouter no ha podido cargar el perfil de ruta",
     "unknownProfile": "El perfil «{{profile}}» no está disponible en la versión web. Elige uno de los perfiles incluidos.",
@@ -120,7 +125,12 @@
     "action": "Importar",
     "success_one": "{{name}} importado ({{count}} viñeta).",
     "success_other": "{{name}} importado ({{count}} viñetas).",
-    "success_many": "{{name}} importado ({{count}} viñetas)."
+    "success_many": "{{name}} importado ({{count}} viñetas).",
+    "openRallyTitle": "Importar OpenRally",
+    "openRallySummary": "OpenRally · {{name}} · Entradas {{count}}",
+    "withTrack": "El archivo incluye un track GPS.",
+    "noTrack": "El archivo no incluye ningún track GPS.",
+    "checkBeforeRide": "Compara el roadbook con el original antes de salir. ¿Importar?"
   },
   "mapPresets": {
     "liberty": "OSM · Liberty",
