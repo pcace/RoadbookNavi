@@ -12,7 +12,7 @@ import {
   type RoadbookCacheProgress,
 } from '../../../utils/cacheRoadbookForOffline';
 import { generateRandomColor } from '../../../utils/colorUtils';
-import { processGPXFile } from '../../../utils/gpxParser';
+import { processGPXFile, planningOptions } from '../../../utils/gpxParser';
 import { useAppStore } from '../../../stores/appStore';
 import { useRoutesStore } from '../../../stores/routesStore';
 import type { RoutePoint } from '../types';
@@ -347,10 +347,10 @@ export const useRouteBuilderActions = ({
       setError(null);
       setIsRouteLoading(true);
 
-      const { originalGeoJSON, waypoints } = await processGPXFile(file, {
-        simplifyTolerance: 0.01,
-        maxWaypoints: 200,
-      });
+      const { originalGeoJSON, waypoints } = await processGPXFile(
+        file,
+        planningOptions
+      );
 
       setGpxUnderlay(originalGeoJSON as RouteLineData);
       setRoutePoints([]);

@@ -49,7 +49,6 @@
     "routeOptions": "Optionen",
     "edit": "Bearbeiten",
     "export": "Export...",
-    "openRn2": "Öffnen (.rn2)",
     "save": "Speichern",
     "exportRN2": "RN2 Export",
     "exporting": "Exportiere...",
@@ -81,7 +80,10 @@
     "details": "Details",
     "noSurfaceData": "Keine Oberflächendaten verfügbar.",
     "routeFallback": "Route {{id}}",
-    "duplicateName": "{{name}} – Kopie"
+    "duplicateName": "{{name}} – Kopie",
+    "openRoadbook": "Öffnen (.rn2, .gpx)",
+    "openRallyOriginal": "OpenRally-Original (*.gpx)",
+    "includeTrack": "GPS-Track einschließen"
   },
   "routeInfo": {
     "length": "Länge",
@@ -146,7 +148,8 @@
     "hideSidebar": "Seitenleiste ausblenden",
     "renameRoute": "Umbenennen",
     "duplicateRoute": "Duplizieren",
-    "revertChanges": "Änderungen rückgängig machen"
+    "revertChanges": "Änderungen rückgängig machen",
+    "planCopy": "Planungskopie erstellen"
   },
   "states": {
     "routeCalculating": "Route wird berechnet...",
@@ -159,7 +162,12 @@
     "saveDescription": "Gib einen Namen für das neue Roadbook ein.",
     "renameTitle": "Roadbook umbenennen",
     "deleteTitle": "Roadbook löschen",
-    "deleteDescription": "Möchtest du dieses Roadbook wirklich löschen?"
+    "deleteDescription": "Möchtest du dieses Roadbook wirklich löschen?",
+    "planCopy": "Der Routenplaner vereinfacht den Track und berechnet die Strecke mit deinem Standardprofil neu. Der Verlauf kann abweichen. Die Kopie enthält keine ursprünglichen Roadbook-Einträge. Das importierte Roadbook bleibt erhalten. Kopie erstellen?",
+    "originalSource": "Die ursprüngliche Datei enthält GPS-Koordinaten und sämtliche Zusatzdaten. Eine spätere Umbenennung bleibt unberücksichtigt.",
+    "shareOpenRally": "Die Datei enthält Roadbook-Einträge mit sichtbaren GPS-Koordinaten.",
+    "shareTrack": "Der vollständige Track wird mitgegeben.",
+    "noTrack": "Kein Track enthalten."
   },
   "instructions": {
     "clickToAdd": "Klicke auf die Karte, um Punkte hinzuzufügen. Ziehe Punkte per Drag & Drop, um die Reihenfolge zu ändern. Mindestens 2 Punkte erforderlich für eine Route."

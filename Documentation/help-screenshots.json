@@ -215,7 +215,9 @@
             329
           ]
         }
-      ]
+      ],
+      "captured": "2026-12-28",
+      "example": "RoadbookNavi Demo (route2.json, RN2 import)"
     },
     {
       "name": "export",
@@ -224,30 +226,32 @@
         380,
         60,
         520,
-        305
+        420
       ],
       "arrows": [
         {
           "start": [
-            760,
-            150
+            734,
+            178
           ],
           "end": [
-            575,
-            150
+            557,
+            178
           ]
         },
         {
           "start": [
-            828,
-            283
+            829,
+            391
           ],
           "end": [
-            828,
-            314
+            829,
+            431
           ]
         }
-      ]
+      ],
+      "captured": "2026-12-28",
+      "example": "RoadbookNavi Demo (route2.json, RN2 import)"
     },
     {
       "name": "waypoints",
@@ -357,15 +361,17 @@
       "arrows": [
         {
           "start": [
-            240,
-            45
+            280,
+            44
           ],
           "end": [
-            125,
-            45
+            168,
+            44
           ]
         }
-      ]
+      ],
+      "captured": "2026-12-28",
+      "example": "RoadbookNavi Demo (route2.json, RN2 import)"
     },
     {
       "name": "roadbook",

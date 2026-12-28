@@ -1,5 +1,8 @@
 import { FeatureCollection, LineString } from 'geojson';
 import { simplify } from '@turf/turf';
+import { isOpenRally } from '../../core/openrally';
+import { readGpxFile } from '../../files';
+import i18n from '../i18n';
 
 export interface GPXPoint {
   lat: number;
@@ -165,43 +168,38 @@ export function extractWaypointsForRouting(
   return waypoints;
 }
 
-/**
- * Process a GPX file: parse, convert to GeoJSON, simplify, and extract waypoints
- */
-export async function processGPXFile(
-  file: File,
-  options?: {
-    simplifyTolerance?: number;
-    maxWaypoints?: number;
-  }
-): Promise<{
-  originalGeoJSON: FeatureCollection<LineString>;
-  simplifiedGeoJSON: FeatureCollection<LineString>;
-  waypoints: { lat: number; lon: number }[];
-  gpxPoints: GPXPoint[];
-}> {
-  const content = await file.text();
-  const gpxPoints = parseGPX(content);
+type GPXOptions = {
+  simplifyTolerance?: number;
+  maxWaypoints?: number;
+};
 
-  if (gpxPoints.length === 0) {
-    throw new Error('No points found in GPX file');
-  }
+export const planningOptions = { simplifyTolerance: 0.01, maxWaypoints: 200 };
 
-  const originalGeoJSON = gpxPointsToGeoJSON(gpxPoints);
+export function planningTemplate(
+  originalGeoJSON: FeatureCollection<LineString>,
+  options: GPXOptions
+) {
   const simplifiedGeoJSON = simplifyGPXLine(
     originalGeoJSON,
-    options?.simplifyTolerance || 0.0001,
+    options.simplifyTolerance || 0.0001,
     true
   );
   const waypoints = extractWaypointsForRouting(
     simplifiedGeoJSON,
-    options?.maxWaypoints || 200
+    options.maxWaypoints || 200
   );
+  return { originalGeoJSON, simplifiedGeoJSON, waypoints };
+}
 
+/** Read a track as a planning template, never as an imported roadbook. */
+export async function processGPXFile(file: File, options: GPXOptions = {}) {
+  const content = await readGpxFile(file);
+  if (isOpenRally(content))
+    throw new Error(i18n.t('errors.openRallyInPlanner'));
+  const gpxPoints = parseGPX(content);
+  if (gpxPoints.length === 0) throw new Error('No points found in GPX file');
   return {
-    originalGeoJSON,
-    simplifiedGeoJSON,
-    waypoints,
+    ...planningTemplate(gpxPointsToGeoJSON(gpxPoints), options),
     gpxPoints,
   };
 }

@@ -49,6 +49,7 @@ describe('language support', () => {
   it('keeps every namespace and interpolation complete in all four languages', () => {
     for (const namespace of [
       'common',
+      'openRally',
       'roadbook',
       'routeBuilder',
       'settings',

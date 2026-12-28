@@ -2,11 +2,15 @@ import type { FeatureCollection } from 'geojson';
 import type { BRouterGeoJSON, Turn } from './core/types';
 export type Bbox = [number, number, number, number];
 export type Waypoint = { lat: number; lon: number };
+export const MAX_OPEN_RALLY_BYTES = 25_000_000;
+
 export type Entry = {
   turn: Turn;
   distance: number;
   svg: string;
   note: string;
+  notesSvg?: string;
+  openRally?: { label: string; controls: string[] };
   rn2Elements?: Record<string, any>[];
   rn2GeometryVersion?: number;
   rn2WaypointIndex?: number;
@@ -23,6 +27,7 @@ export type Project = {
   profile: string;
   track: BRouterGeoJSON | null;
   entries: Entry[];
+  openRally?: { original: string; distance: number; warnings: string[] };
   rn2Original?: import('./core/rn2/document').Rn2Document;
   rn2Source?: import('./core/rn2/document').Rn2Document;
 };
@@ -101,12 +106,29 @@ export function validateProject(raw: unknown): Project {
   }
   if (!Array.isArray(p.entries) || p.entries.length > 20000)
     throw new Error('Roadbook-Einträge ungültig');
+  if (
+    p.openRally &&
+    (!p.entries.length ||
+      typeof p.openRally.original !== 'string' ||
+      p.openRally.original.length > MAX_OPEN_RALLY_BYTES ||
+      !Number.isFinite(p.openRally.distance) ||
+      p.openRally.distance < 0 ||
+      !Array.isArray(p.openRally.warnings) ||
+      !p.openRally.warnings.every(w => typeof w === 'string'))
+  )
+    throw new Error('OpenRally-Daten ungültig');
   for (const e of p.entries)
     if (
       !Number.isFinite(e.distance) ||
       e.distance < 0 ||
       typeof e.svg !== 'string' ||
       e.svg.length > 2000000 ||
+      (e.notesSvg !== undefined &&
+        (typeof e.notesSvg !== 'string' || e.notesSvg.length > 2000000)) ||
+      (p.openRally &&
+        (typeof e.openRally?.label !== 'string' ||
+          !Array.isArray(e.openRally.controls) ||
+          !e.openRally.controls.every(c => typeof c === 'string'))) ||
       typeof e.turn?.instruction !== 'string' ||
       !validPoint({
         lat: e.turn?.points?.[0]?.latitude,

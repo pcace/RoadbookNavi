@@ -6,8 +6,9 @@
 
 <p align="center">
 Route planner, roadbook generator, PDF exporter, and GPS navigation app for macOS,
-Windows, Linux, and Android. Supports Rally Navigator 2 projects and exports
-GPX, GeoJSON, and PDF files. No account required.
+Windows, Linux, and Android. Import and export OpenRally GPX roadbooks and
+Rally Navigator 2 projects. Export tracks as GPX or GeoJSON and print roadbooks
+as PDFs. No account required.
 </p>
 
 <p align="center">
@@ -24,6 +25,11 @@ Follow the illustrated handbook: [English](public/help/en.md) ·
 [Deutsch](public/help/de.md). It covers planning, renaming, deleting, exports,
 GPS navigation and offline preparation. The same Markdown guides are available
 in the app through **Help** and on the website.
+
+For a finished [OpenRally roadbook](public/help/en.md#open-a-roadbook-you-received),
+open the GPX file in **Routes List**. Its entries and drawings work without a
+track. For an ordinary GPX track, use **Import GPX Template** in the planner
+to calculate a new route.
 
 ## Development
 

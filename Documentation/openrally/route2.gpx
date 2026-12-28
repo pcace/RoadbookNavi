@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:or="http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.2" version="1.1" creator="RoadbookNavi">
+  <metadata>
+    <name>RoadbookNavi Demo</name>
+    <desc>Testdaten aus src/fixtures/route2.json. Nur für Formatprüfungen. Kartendaten © OpenStreetMap-Mitwirkende, ODbL.</desc>
+    <link href="https://www.openstreetmap.org/copyright"/>
+    <extensions>
+      <or:units>metric</or:units>
+      <or:distance>1.890</or:distance>
+    </extensions>
+  </metadata>
+  <wpt lat="52.207927" lon="12.208723">
+    <name>1</name>
+    <desc>Start</desc>
+    <extensions>
+      <or:distance>0.000</or:distance>
+      <or:cap>248</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(112.09047679442159) translate(0, 0)"><path d="M 0 0 L -24.220120101980868 9.830081819742919" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+    </extensions>
+  </wpt>
+  <wpt lat="52.207636" lon="12.207553">
+    <name>2</name>
+    <desc>A &amp; B</desc>
+    <extensions>
+      <or:distance>0.086</or:distance>
+      <or:cap>273</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(112.09118645413247) translate(0, 0)"><path d="M 24.219876589626075 -9.830332388728857 L 0 0 L 0 0 L 0 0 L -24.61392237413675 -8.797304864227772" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+      <or:notes><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90"><rect x="4" y="4" width="152" height="82" rx="8" fill="#ffffff" stroke="#111111" stroke-width="4"/><text x="80" y="58" font-family="Helvetica" text-anchor="middle" font-size="32" fill="#111111">A &amp; B</text></svg>]]></or:notes>
+    </extensions>
+  </wpt>
+  <wpt lat="52.208003" lon="12.195661">
+    <name>3</name>
+    <desc>Prüfpunkt</desc>
+    <extensions>
+      <or:distance>0.966</or:distance>
+      <or:cap>167</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(131.6269063251658) translate(0, 0)"><path d="M 19.53857991807163 -17.36357785835862 L 0 0 L 0 0 L 0 0 L 4.215530547127128 25.79679585620761" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+    </extensions>
+  </wpt>
+  <wpt lat="52.206461" lon="12.196256">
+    <name>4</name>
+    <extensions>
+      <or:distance>1.143</or:distance>
+      <or:cap>189</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(193.16262987555302) translate(0, 0)"><path d="M -7.8549770710989835 -24.85099288672209 L -4.898057594895363 -12.207013335078955 L 0 0 L 0 0 L -1.5139450747519732 7.702032247930766 L -5.099261993356049 25.635795267671348" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+    </extensions>
+  </wpt>
+  <wpt lat="52.204832" lon="12.195832">
+    <name>5</name>
+    <extensions>
+      <or:distance>1.327</or:distance>
+      <or:cap>107</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(173.25947105473253) translate(0, 0)"><path d="M -1.2200240341946484 -25.705190684646368 L -2.8497789641842246 -11.915933027863503 L 0 0 L 0 0 L 19.47917442917824 17.4272920794785" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+    </extensions>
+  </wpt>
+  <wpt lat="52.203381" lon="12.203485">
+    <name>6</name>
+    <desc>Ziel</desc>
+    <extensions>
+      <or:distance>1.890</or:distance>
+      <or:cap>107</or:cap>
+      <or:tulip><![CDATA[<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="21" markerHeight="21" refX="0" refY="10.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,21 L14,10.5 z" fill="#2986f5" fill-opacity="0.8" /></marker></defs><g transform="translate(150, 105) rotate(236.5463846348992) translate(0, 0)"><path d="M -21.80638243649155 -14.407955649495126 L 0 0" stroke="#2986f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8" marker-end="url(#arrow)"/></g><line x1="150" y1="105" x2="160.6066017177982" y2="115.60660171779821" stroke="#000000" stroke-width="1.4"/><circle cx="160.6066017177982" cy="115.60660171779821" r="2.0999999999999996" fill="#000000"/></svg>]]></or:tulip>
+    </extensions>
+  </wpt>
+  <trk>
+    <name>RoadbookNavi Demo</name>
+    <trkseg>
+      <trkpt lat="52.207927" lon="12.208723">
+        <ele>86.5</ele>
+      </trkpt>
+      <trkpt lat="52.207636" lon="12.207553">
+        <ele>86.5</ele>
+      </trkpt>
+      <trkpt lat="52.207788" lon="12.206859">
+        <ele>87.25</ele>
+      </trkpt>
+      <trkpt lat="52.207888" lon="12.206245">
+        <ele>87</ele>
+      </trkpt>
+      <trkpt lat="52.20792" lon="12.205446">
+        <ele>86.25</ele>
+      </trkpt>
+      <trkpt lat="52.207924" lon="12.204712">
+        <ele>85.25</ele>
+      </trkpt>
+      <trkpt lat="52.20795" lon="12.202755">
+        <ele>79.75</ele>
+      </trkpt>
+      <trkpt lat="52.207959" lon="12.202383">
+        <ele>78.5</ele>
+      </trkpt>
+      <trkpt lat="52.207973" lon="12.20223">
+        <ele>77.75</ele>
+      </trkpt>
+      <trkpt lat="52.208003" lon="12.202053">
+        <ele>77.25</ele>
+      </trkpt>
+      <trkpt lat="52.208059" lon="12.201797">
+        <ele>76</ele>
+      </trkpt>
+      <trkpt lat="52.208149" lon="12.201511">
+        <ele>74.75</ele>
+      </trkpt>
+      <trkpt lat="52.208184" lon="12.201423">
+        <ele>74.25</ele>
+      </trkpt>
+      <trkpt lat="52.208498" lon="12.2008">
+        <ele>71.75</ele>
+      </trkpt>
+      <trkpt lat="52.208569" lon="12.200614">
+        <ele>71.25</ele>
+      </trkpt>
+      <trkpt lat="52.208653" lon="12.200066">
+        <ele>70</ele>
+      </trkpt>
+      <trkpt lat="52.208758" lon="12.199446">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.208791" lon="12.199332">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.20897" lon="12.198757">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.208994" lon="12.198663">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.209015" lon="12.198515">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.209031" lon="12.198283">
+        <ele>70.25</ele>
+      </trkpt>
+      <trkpt lat="52.209027" lon="12.198192">
+        <ele>70.75</ele>
+      </trkpt>
+      <trkpt lat="52.209004" lon="12.19798">
+        <ele>71.25</ele>
+      </trkpt>
+      <trkpt lat="52.208984" lon="12.19789">
+        <ele>71.75</ele>
+      </trkpt>
+      <trkpt lat="52.208766" lon="12.19737">
+        <ele>73</ele>
+      </trkpt>
+      <trkpt lat="52.20838" lon="12.196391">
+        <ele>74.25</ele>
+      </trkpt>
+      <trkpt lat="52.208229" lon="12.196076">
+        <ele>74.5</ele>
+      </trkpt>
+      <trkpt lat="52.208003" lon="12.195661">
+        <ele>74.5</ele>
+      </trkpt>
+      <trkpt lat="52.207778" lon="12.195721">
+        <ele>74.25</ele>
+      </trkpt>
+      <trkpt lat="52.207651" lon="12.195768">
+        <ele>74</ele>
+      </trkpt>
+      <trkpt lat="52.207187" lon="12.195956">
+        <ele>73.75</ele>
+      </trkpt>
+      <trkpt lat="52.206545" lon="12.196201">
+        <ele>73.25</ele>
+      </trkpt>
+      <trkpt lat="52.206461" lon="12.196256">
+        <ele>73.25</ele>
+      </trkpt>
+      <trkpt lat="52.206408" lon="12.196239">
+        <ele>73.25</ele>
+      </trkpt>
+      <trkpt lat="52.205283" lon="12.195872">
+        <ele>77.75</ele>
+      </trkpt>
+      <trkpt lat="52.205054" lon="12.195827">
+        <ele>78.75</ele>
+      </trkpt>
+      <trkpt lat="52.204914" lon="12.1958">
+        <ele>79.25</ele>
+      </trkpt>
+      <trkpt lat="52.204832" lon="12.195832">
+        <ele>79.5</ele>
+      </trkpt>
+      <trkpt lat="52.204463" lon="12.196505">
+        <ele>78</ele>
+      </trkpt>
+      <trkpt lat="52.204103" lon="12.197375">
+        <ele>77.75</ele>
+      </trkpt>
+      <trkpt lat="52.204019" lon="12.197715">
+        <ele>77</ele>
+      </trkpt>
+      <trkpt lat="52.203955" lon="12.198082">
+        <ele>76</ele>
+      </trkpt>
+      <trkpt lat="52.20382" lon="12.199083">
+        <ele>75.5</ele>
+      </trkpt>
+      <trkpt lat="52.203779" lon="12.199598">
+        <ele>75.5</ele>
+      </trkpt>
+      <trkpt lat="52.203733" lon="12.200666">
+        <ele>76.5</ele>
+      </trkpt>
+      <trkpt lat="52.203733" lon="12.20123">
+        <ele>78</ele>
+      </trkpt>
+      <trkpt lat="52.203747" lon="12.201867">
+        <ele>80</ele>
+      </trkpt>
+      <trkpt lat="52.203729" lon="12.202126">
+        <ele>80.75</ele>
+      </trkpt>
+      <trkpt lat="52.203708" lon="12.202316">
+        <ele>81.25</ele>
+      </trkpt>
+      <trkpt lat="52.20362" lon="12.202789">
+        <ele>82.75</ele>
+      </trkpt>
+      <trkpt lat="52.203496" lon="12.203201">
+        <ele>84.5</ele>
+      </trkpt>
+      <trkpt lat="52.203381" lon="12.203485">
+        <ele>85.5</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

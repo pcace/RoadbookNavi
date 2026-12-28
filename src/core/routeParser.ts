@@ -1,4 +1,9 @@
-import { BRouterGeoJSON, BRouterMessage, RoutePoint } from './types';
+import {
+  BRouterGeoJSON,
+  BRouterMessage,
+  RoutePoint,
+  TrackCoordinate,
+} from './types';
 import { calculateDistance } from './geo';
 import { lineString } from '@turf/helpers';
 import { length as turfLength } from '@turf/turf';
@@ -7,7 +12,7 @@ import { length as turfLength } from '@turf/turf';
  * Finds a coordinate at least the requested distance from the current index.
  */
 function findDistantCoordinate(
-  coordinates: [number, number, number][],
+  coordinates: TrackCoordinate[],
   currentIndex: number,
   direction: number, // -1 for backward, 1 for forward
   minDistance: number,
@@ -47,7 +52,7 @@ function findDistantCoordinate(
  * Calculates cumulative distance along the route up to a coordinate index.
  */
 function calculateDistanceToCoordinateIndex(
-  coordinates: [number, number, number][],
+  coordinates: TrackCoordinate[],
   targetIndex: number
 ): number {
   if (targetIndex <= 0) return 0;

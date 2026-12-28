@@ -72,9 +72,15 @@ support must be tested on real devices.
 6. **src/export.ts** generates PDF layouts. The navigation viewer uses a
    continuous layout split into manageable screen chunks, with entry markers
    and a lightweight navigation index. PDF previews are cached in IndexedDB.
-7. RN2 is the full roadbook interchange format. GPX and GeoJSON export the track;
-   PDF exports printable A5 or continuous-roll layouts. GPX is also accepted as
-   a planning template; GeoJSON and PDF are not project import formats.
+7. The library exchanges RN2 projects and finished [OpenRally GPX roadbooks](Documentation/openrally/README.md).
+   OpenRally waypoints supply the ordered entries, distances and drawings.
+   The track is optional. Opening a roadbook bypasses routing and intersection
+   generation. Imported OpenRally projects retain the original file and its
+   format when re-exported. New roadbooks and RN2 conversions use metric
+   Cross-Country 1.0.2.
+8. The planner uses a GPX track as a template for a new route. GPX Track and
+   GeoJSON export geometry only. PDF exports printable A5 or continuous-roll
+   layouts.
 
 ## Local data and online dependencies
 
@@ -135,15 +141,15 @@ and assets are managed by **.github/workflows/release.yml**; see
 
 ## Code boundaries
 
-- **src/core** holds pure route parsing, geometry, turn detection, SVG and RN2
-  algorithms. Keep it independent of React, browser storage and Tauri.
+- **src/core** holds route parsing, geometry, turn detection, SVG, RN2 and
+  OpenRally algorithms. Keep it independent of React, browser storage and Tauri.
 - **src-tauri** owns native persistence, downloads, cache management, routing
   process integration, geocoding and OS location access.
 - Keep platform calls behind service interfaces and store schema versions with
   persistent documents.
 - Preserve RN2 source fields and drawings where supported. The original file is
   never modified. See [RN2 behaviour](Documentation/rn2-rendering-and-sources.md).
-- Keep user guides focused on tasks. Update both languages and verify image
-  links when controls change; see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Keep user guides focused on tasks. Update all four languages and verify image
+  links when controls change. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Preserve third-party notices and licenses. New application code is
   GPL-3.0-only; bundled components retain their own terms.

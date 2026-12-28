@@ -50,7 +50,6 @@
     "edit": "Edit",
     "export": "Export...",
     "exportRN2": "RN2 Export",
-    "openRn2": "Open (.rn2)",
     "save": "Save",
     "exporting": "Exporting...",
     "delete": "Delete",
@@ -81,7 +80,10 @@
     "details": "Details",
     "noSurfaceData": "No surface data available.",
     "routeFallback": "Route {{id}}",
-    "duplicateName": "{{name}} – copy"
+    "duplicateName": "{{name}} – copy",
+    "openRoadbook": "Open (.rn2, .gpx)",
+    "openRallyOriginal": "Original OpenRally (*.gpx)",
+    "includeTrack": "Include GPS track"
   },
   "routeInfo": {
     "length": "Length",
@@ -146,7 +148,8 @@
     "hideSidebar": "Hide Sidebar",
     "renameRoute": "Rename",
     "duplicateRoute": "Duplicate",
-    "revertChanges": "Revert changes"
+    "revertChanges": "Revert changes",
+    "planCopy": "Create planning copy"
   },
   "states": {
     "routeCalculating": "Calculating route...",
@@ -159,7 +162,12 @@
     "saveDescription": "Enter a name for the new roadbook.",
     "renameTitle": "Rename Roadbook",
     "deleteTitle": "Delete Roadbook",
-    "deleteDescription": "Do you really want to delete this roadbook?"
+    "deleteDescription": "Do you really want to delete this roadbook?",
+    "planCopy": "The planner simplifies the track and recalculates the route with your default profile. The route may change. The copy has no original roadbook entries. Your imported roadbook stays intact. Create copy?",
+    "originalSource": "The original file includes GPS coordinates and all additional data. It keeps the original title even if renamed.",
+    "shareOpenRally": "The file contains roadbook entries with visible GPS coordinates.",
+    "shareTrack": "It includes the complete track.",
+    "noTrack": "No track included."
   },
   "instructions": {
     "clickToAdd": "Click on the map to add points. Drag points to reorder them. At least 2 points required for a route."

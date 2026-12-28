@@ -3,7 +3,7 @@ export interface Turn {
   instruction: string;
   angle: number;
   distanceFromStart: number;
-  bearing: number;
+  bearing?: number;
   points: RoutePoint[];
   terrainChange?: {
     description: string;
@@ -49,6 +49,8 @@ export type BRouterVoiceHint = [
   number, // angle - turn angle in degrees (negative=left, positive=right)
 ];
 
+export type TrackCoordinate = [number, number] | [number, number, number];
+
 export interface BRouterFeature {
   type: 'Feature';
   properties: {
@@ -63,7 +65,7 @@ export interface BRouterFeature {
   };
   geometry: {
     type: 'LineString';
-    coordinates: [number, number, number][];
+    coordinates: TrackCoordinate[];
   };
 }
 

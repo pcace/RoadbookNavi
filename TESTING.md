@@ -1,7 +1,7 @@
 # Testing
 
-The frontend tests cover project data, RN2 import/export and route edits, geometry,
-map decoding, PDF helpers, browser services, file exchange and handbook links.
+The frontend tests cover project data, RN2 and OpenRally exchange, route edits,
+geometry, map decoding, PDF helpers, browser services and handbook links.
 Rust tests cover native storage, downloads, geographic caches, geocoding and
 commands. There is no RoadbookNavi account service or database server to run.
 
@@ -70,7 +70,7 @@ example locations, such as Adenau and Nürburg, rather than private routes.
 3. Use the planner's project actions to rename the roadbook. Open and cancel its
    delete dialog. The library's delete action currently has no confirmation, so
    test actual removal only with disposable data.
-4. Export RN2, GPX, GeoJSON, A5 PDF and roll PDF. Open or inspect each output.
+4. Export RN2, GPX Track, GeoJSON, A5 PDF and roll PDF. Open or inspect each output.
    Import the RN2 again and compare its entries and drawings.
 5. Import a GPX as a planning template and compare the original underlay with the
    recalculated route. This does not promise an exact track match.
@@ -81,6 +81,21 @@ example locations, such as Adenau and Nürburg, rather than private routes.
    connection. Test opening a saved roadbook offline. In the browser, test a
    loaded roadbook while keeping the page open; an offline cold start is not
    supported.
+
+### OpenRally exchange
+
+1. Export a finished roadbook as **OpenRally**. Reopen the GPX from **Routes
+   List**. Compare the sequence, distances, CAP values, tulips and notes with
+   the original in navigation and PDF. Check that the track is still available.
+2. Clear **Include GPS track** and repeat the export. The same entries should open
+   without routing. Track exports should be unavailable.
+3. Rename the imported project. Compare the **Original OpenRally** XML with
+   the input. Check that a new **OpenRally** export uses the new name.
+4. Try an ordinary GPX track and a roadbook with decreasing distances in the
+   library. Check that neither creates a project. Verify that the plain track
+   still opens as a planning template.
+5. Use **Create planning copy** with a tracked book. Verify that the planner
+   recalculates the route, leaving the original entries and drawings intact.
 
 Use the [user handbook](public/help/en.md) as the expected control sequence.
 Do not infer a working feature from an unused component or stored preference.

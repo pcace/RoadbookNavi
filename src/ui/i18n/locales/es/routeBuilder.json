@@ -50,7 +50,6 @@
     "edit": "Editar",
     "export": "Exportar…",
     "exportRN2": "Exportar RN2",
-    "openRn2": "Abrir (.rn2)",
     "save": "Guardar",
     "exporting": "Exportando…",
     "delete": "Eliminar",
@@ -81,7 +80,10 @@
     "details": "Detalles",
     "noSurfaceData": "No hay datos de superficie disponibles.",
     "routeFallback": "Ruta {{id}}",
-    "duplicateName": "{{name}} – copia"
+    "duplicateName": "{{name}} – copia",
+    "openRoadbook": "Abrir (.rn2, .gpx)",
+    "openRallyOriginal": "OpenRally original (*.gpx)",
+    "includeTrack": "Incluir track GPS"
   },
   "routeInfo": {
     "length": "Longitud",
@@ -146,7 +148,8 @@
     "hideSidebar": "Ocultar panel lateral",
     "renameRoute": "Renombrar",
     "duplicateRoute": "Duplicar",
-    "revertChanges": "Descartar cambios"
+    "revertChanges": "Descartar cambios",
+    "planCopy": "Crear copia para planificar"
   },
   "states": {
     "routeCalculating": "Calculando ruta…",
@@ -159,7 +162,12 @@
     "saveDescription": "Introduce un nombre para el nuevo roadbook.",
     "renameTitle": "Renombrar roadbook",
     "deleteTitle": "Eliminar roadbook",
-    "deleteDescription": "¿Quieres eliminar este roadbook?"
+    "deleteDescription": "¿Quieres eliminar este roadbook?",
+    "planCopy": "El planificador simplifica el track y vuelve a calcular la ruta con tu perfil predeterminado. El recorrido puede variar. La copia no incluye las entradas originales del roadbook. El roadbook importado permanece intacto. ¿Crear copia?",
+    "originalSource": "El archivo original incluye las coordenadas GPS y todos los datos adicionales. Conserva el título original aunque lo hayas cambiado.",
+    "shareOpenRally": "El archivo contiene entradas del roadbook con las coordenadas GPS visibles.",
+    "shareTrack": "Incluye el track completo.",
+    "noTrack": "No incluye ningún track."
   },
   "instructions": {
     "clickToAdd": "Pulsa en el mapa para añadir puntos. Arrástralos para cambiar su orden. Se necesitan al menos 2 puntos para una ruta."

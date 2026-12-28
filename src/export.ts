@@ -8,6 +8,8 @@ import { jsPDF } from 'jspdf';
 import 'svg2pdf.js';
 import type { Project } from './model';
 import { exportRn2, completeRn2Geometry, importRn2 } from './rn2';
+import { exportOpenRally } from './core/openrally';
+import { fitPdfMarkers, safeSvg as sanitizeSvg } from './core/openrallyDrawing';
 import { rn2IconResolver } from './rn2-icons';
 import { osm, repository } from './services';
 import { detailBounds } from './geometry';
@@ -123,6 +125,7 @@ const pdfRouteStats = (project: Project, language: SupportedLanguage) => {
 };
 
 export async function saveRn2(project: Project) {
+  if (project.openRally) throw new Error(i18n.t('errors.openRallyRn2'));
   let completed = project;
   const saved = await saveFile(
     `${project.name.replace(/[\\/:*?"<>|]/g, '-')}.rn2`,
@@ -139,76 +142,16 @@ export async function saveRn2(project: Project) {
   if (saved && completed !== project) await repository.save(completed);
 }
 
-// Project imports are untrusted. Strip scripts, events, external resources and
-// unknown elements before rendering saved SVGs or passing them to the PDF library.
+// The legacy preview accepts missing images. A file export must report
+// unusable graphics instead of silently substituting an empty drawing.
 export function safeSvg(value: string): string {
-  const doc = new DOMParser().parseFromString(value, 'image/svg+xml');
-  const allowed = new Set([
-    'svg',
-    'g',
-    'path',
-    'rect',
-    'circle',
-    'ellipse',
-    'line',
-    'polyline',
-    'polygon',
-    'defs',
-    'marker',
-    'text',
-    'tspan',
-    'image',
-    'linearGradient',
-    'radialGradient',
-    'stop',
-    'clipPath',
-    'mask',
-  ]);
-  for (const node of Array.from(doc.querySelectorAll('*'))) {
-    if (!allowed.has(node.localName)) {
-      node.remove();
-      continue;
-    }
-    for (const declaration of (node.getAttribute('style') || '').split(';')) {
-      const [name, ...value] = declaration.split(':');
-      if (
-        [
-          'fill',
-          'stroke',
-          'stroke-width',
-          'fill-rule',
-          'fill-opacity',
-          'stroke-opacity',
-          'opacity',
-          'stroke-linecap',
-          'stroke-linejoin',
-          'stroke-dasharray',
-          'stop-color',
-          'stop-opacity',
-          'clip-path',
-        ].includes(name.trim())
-      )
-        node.setAttribute(name.trim(), value.join(':').trim());
-    }
-    for (const attr of Array.from(node.attributes)) {
-      if (
-        node.localName === 'image' &&
-        ['href', 'xlink:href'].includes(attr.name) &&
-        /^data:image\/(png|jpeg);base64,[a-z\d+/=]+$/i.test(attr.value)
-      )
-        continue;
-      if (
-        attr.name.startsWith('on') ||
-        ['href', 'xlink:href', 'style'].includes(attr.name) ||
-        (/url\(/i.test(attr.value) && !/^url\(#[\w-]+\)$/.test(attr.value))
-      )
-        node.removeAttribute(attr.name);
-    }
+  try {
+    return sanitizeSvg(value);
+  } catch {
+    return '<svg xmlns="http://www.w3.org/2000/svg"/>';
   }
-  return doc.documentElement?.localName === 'svg'
-    ? new XMLSerializer().serializeToString(doc.documentElement)
-    : '<svg xmlns="http://www.w3.org/2000/svg"/>';
 }
+
 export async function exportProject(project: Project) {
   await saveFile(
     `${project.name}.roadbook.json`,
@@ -237,36 +180,96 @@ export async function exportGpx(project: Project) {
     async () => body
   );
 }
+
+async function withRn2Icons(project: Project): Promise<Project> {
+  const source = project.rn2Original || project.rn2Source;
+  if (!source) return project;
+  const resolver = await rn2IconResolver(source);
+  const originals = importRn2(JSON.stringify(source), resolver).entries;
+  if (project.rn2Original) return { ...project, entries: originals };
+  const lookup = new Map(
+    originals.map(entry => [entry.rn2WaypointIndex, entry])
+  );
+  return {
+    ...project,
+    entries: project.entries.map(entry => {
+      const original = lookup.get(entry.rn2WaypointIndex);
+      return original
+        ? { ...entry, svg: original.svg, rn2NotesSvg: original.rn2NotesSvg }
+        : entry;
+    }),
+  };
+}
+
+export async function saveOpenRally(
+  project: Project,
+  original = false,
+  includeTrack = true
+): Promise<void> {
+  const name = project.name.replace(/[\\/:*?"<>|]/g, '-');
+  await saveFile(
+    `${name}.${original ? 'original.' : ''}openrally.gpx`,
+    [{ name: 'OpenRally', extensions: ['gpx'] }],
+    async () => {
+      if (original) {
+        if (!project.openRally) throw new Error(i18n.t('openRally:empty'));
+        return project.openRally.original;
+      }
+      const resolved = await withRn2Icons(project);
+      // Embedded FIA graphics include editor-specific styles and metadata.
+      // Export the same self-contained shapes used for their PDF preview.
+      if (!resolved.rn2Original && !resolved.rn2Source)
+        return exportOpenRally(resolved, includeTrack);
+      const entries = resolved.entries.map((entry, index) => {
+        if (entry.rn2WaypointIndex === undefined) return entry;
+        try {
+          return {
+            ...entry,
+            svg: sanitizeSvg(entry.svg),
+            rn2NotesSvg: entry.rn2NotesSvg && sanitizeSvg(entry.rn2NotesSvg),
+          };
+        } catch {
+          throw new Error(
+            i18n.t('openRally:entry', {
+              row: index + 1,
+              reason: i18n.t('openRally:drawing'),
+            })
+          );
+        }
+      });
+      return exportOpenRally({ ...resolved, entries }, includeTrack);
+    }
+  );
+}
+
+// Generated route arrows need a smaller marker in svg2pdf. Other sources
+// already supply their own viewport and marker geometry.
+function fitGeneratedTulip(svg: Element, width: number, height: number) {
+  for (const marker of svg.querySelectorAll('marker')) {
+    marker.setAttribute('markerWidth', '2.4');
+    marker.setAttribute('markerHeight', '2.4');
+    marker.setAttribute('viewBox', '0 0 14 21');
+    marker.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  }
+  const box = (svg.getAttribute('viewBox') || '0 0 300 200')
+    .trim()
+    .split(/[ ,]+/)
+    .map(Number);
+  if (box.length === 4 && box.every(Number.isFinite)) {
+    const [x, y, w, h] = box;
+    svg.setAttribute(
+      'viewBox',
+      `${x + (w - width) / 2} ${y + (h - height) / 2} ${width} ${height}`
+    );
+  }
+}
+
 export async function renderPdf(
   project: Project,
   mode: 'roll' | 'a5' | 'screen' = 'roll',
   pdfLanguage = normalizeLanguage(i18n.resolvedLanguage)
 ): Promise<Uint8Array> {
-  if (project.rn2Original) {
-    const resolver = await rn2IconResolver(project.rn2Original);
-    project = {
-      ...project,
-      entries: importRn2(JSON.stringify(project.rn2Original), resolver).entries,
-    };
-  } else if (project.rn2Source) {
-    const resolver = await rn2IconResolver(project.rn2Source);
-    const originals = importRn2(
-      JSON.stringify(project.rn2Source),
-      resolver
-    ).entries;
-    project = {
-      ...project,
-      entries: project.entries.map(e => {
-        const original =
-          e.rn2WaypointIndex === undefined
-            ? undefined
-            : originals.find(o => o.rn2WaypointIndex === e.rn2WaypointIndex);
-        return original
-          ? { ...e, svg: original.svg, rn2NotesSvg: original.rn2NotesSvg }
-          : e;
-      }),
-    };
-  }
+  project = await withRn2Icons(project);
   if (!project.entries.length) throw new Error('Zuerst ein Roadbook erzeugen.');
   const pageWidth = 420;
   const titleHeight = 250;
@@ -302,18 +305,23 @@ export async function renderPdf(
     subject: 'RoadbookNavi Roadbook',
     creator: 'RoadbookNavi',
   });
-  const firstPoint = project.waypoints[0];
-  const lastPoint = project.waypoints.at(-1);
+  const entryLabel = (index: number) => {
+    const point = project.entries.at(index)?.turn.points[0];
+    return coordinateLabel(
+      point && { lat: point.latitude, lon: point.longitude }
+    );
+  };
   const pdfText = (key: string) =>
     i18n.getFixedT(pdfLanguage, 'roadbook')(`pdf.${key}`);
-  const [startLabel, finishLabel] = await pdfLocationLabels(
-    firstPoint,
-    lastPoint
-  );
-  const routeStats = pdfRouteStats(project, pdfLanguage);
+  const [startLabel, finishLabel] = project.openRally
+    ? [entryLabel(0), entryLabel(-1)]
+    : await pdfLocationLabels(project.waypoints[0], project.waypoints.at(-1));
+  const routeStats = project.openRally
+    ? { totalMeters: project.openRally.distance, surfaces: [] }
+    : pdfRouteStats(project, pdfLanguage);
   const distanceLabel =
     routeStats.totalMeters >= 1000
-      ? `${(routeStats.totalMeters / 1000).toFixed(1)} km`
+      ? `${(routeStats.totalMeters / 1000).toFixed(project.openRally ? 3 : 1)} km`
       : `${Math.round(routeStats.totalMeters)} m`;
   const roadbookDate = new Intl.DateTimeFormat(languageLocale(pdfLanguage), {
     day: '2-digit',
@@ -361,18 +369,23 @@ export async function renderPdf(
   const cardY = 94;
   const cardHeight = 48;
   const cardGap = 5;
-  const cardWidth = (headerWidth - cardGap * 2) / 3;
-  const displayedProfile = profileLabel(project.profile, pdfLanguage);
   const cards = [
     [pdfText('distance'), distanceLabel],
-    [pdfText('waypoints'), String(project.waypoints.length)],
     [
-      pdfText('profile'),
-      displayedProfile.length > 28
-        ? `${displayedProfile.slice(0, 27)}...`
-        : displayedProfile,
+      pdfText('waypoints'),
+      String(
+        project.openRally ? project.entries.length : project.waypoints.length
+      ),
     ],
   ];
+  if (!project.openRally) {
+    const profile = profileLabel(project.profile, pdfLanguage);
+    cards.push([
+      pdfText('profile'),
+      profile.length > 28 ? `${profile.slice(0, 27)}...` : profile,
+    ]);
+  }
+  const cardWidth = (headerWidth - cardGap * (cards.length - 1)) / cards.length;
   cards.forEach(([label, value], index) => {
     const x = margin + index * (cardWidth + cardGap);
     pdf.setFillColor(panel);
@@ -512,14 +525,19 @@ export async function renderPdf(
       unit(y + entryHeight)
     );
 
+    const km = (meters: number) =>
+      (meters / 1000).toFixed(entry.openRally ? 3 : 1);
     const distance =
       entry.distance < 1000
         ? { value: Math.round(entry.distance).toString(), unit: 'm' }
-        : { value: (entry.distance / 1000).toFixed(1), unit: 'km' };
+        : { value: km(entry.distance), unit: 'km' };
     const distanceCenter = x + distanceColWidth / 2;
     pdf.setTextColor('#000000');
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(unit(32));
+    const textWidth = pdf.getTextWidth(distance.value);
+    if (textWidth > distanceColWidth - 8)
+      pdf.setFontSize((32 * (distanceColWidth - 8)) / textWidth);
     pdf.text(distance.value, unit(distanceCenter), unit(y + 15), {
       align: 'center',
       baseline: 'top',
@@ -543,11 +561,14 @@ export async function renderPdf(
 
     if (next) {
       const delta = next.distance - entry.distance;
-      const deltaText =
-        delta < 1000 ? Math.round(delta).toString() : (delta / 1000).toFixed(1);
+      const deltaText = delta < 1000 ? Math.round(delta).toString() : km(delta);
       pdf.setTextColor('#000000');
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(unit(14));
+      const deltaWidth = pdf.getTextWidth(deltaText);
+      const availableWidth = closeToNext ? 32 : 54;
+      if (deltaWidth > availableWidth)
+        pdf.setFontSize((14 * availableWidth) / deltaWidth);
       pdf.text(
         deltaText,
         unit(x + distanceColWidth - 10),
@@ -576,70 +597,118 @@ export async function renderPdf(
     }
 
     const turnX = x + distanceColWidth;
-    const svgDoc = new DOMParser().parseFromString(
-      safeSvg(entry.svg),
-      'image/svg+xml'
-    );
-    const svg = svgDoc.documentElement;
-    // svg2pdf renders the generated route-arrow marker substantially larger
-    // than browsers do. Keep the route drawing untouched and reduce only the
-    // marker's viewport to the compact RoadbookNavi arrow size.
-    for (const marker of Array.from(svg.querySelectorAll('marker'))) {
-      marker.setAttribute('markerWidth', '2.4');
-      marker.setAttribute('markerHeight', '2.4');
-      marker.setAttribute('viewBox', '0 0 14 21');
-      marker.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const infoX = turnX + turnColWidth;
+    const parser = new DOMParser();
+    const parseDrawing = (value: string) =>
+      parser.parseFromString(safeSvg(value), 'image/svg+xml').documentElement;
+    const paint = async (
+      svg: Element,
+      left: number,
+      top: number,
+      width: number,
+      height: number
+    ) => {
+      svg.setAttribute('width', String(width));
+      svg.setAttribute('height', String(height));
+      if (entry.openRally) {
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        fitPdfMarkers(svg);
+      }
+      await pdf.svg(svg, {
+        x: left,
+        y: top,
+        width,
+        height,
+        loadImages: /^data:image\/(png|jpeg);base64,/i,
+      });
+    };
+
+    let headingHeight = 0;
+    if (entry.openRally) {
+      const { label, controls } = entry.openRally;
+      const heading = [...controls, label === String(i + 1) ? '' : label]
+        .filter(Boolean)
+        .join('  ');
+      if (heading) {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(controls.length ? '#a31212' : '#191715');
+        let size = 10;
+        let lines: string[];
+        do {
+          pdf.setFontSize(size);
+          lines = pdf.splitTextToSize(
+            heading.replace(/\s+/g, ' '),
+            turnColWidth - 12
+          );
+          headingHeight = size * 1.15 * lines.length;
+          size--;
+        } while (size >= 6 && headingHeight > 40);
+        if (headingHeight > 48) {
+          pdf.setFontSize(48 / (1.15 * lines.length));
+          headingHeight = 48;
+        }
+        pdf.text(lines, turnX + 6, y + 4, { baseline: 'top' });
+      }
     }
-    const sourceViewBox = (svg.getAttribute('viewBox') || '0 0 300 200')
-      .trim()
-      .split(/[ ,]+/)
-      .map(Number);
-    if (
-      entry.rn2WaypointIndex === undefined &&
-      sourceViewBox.length === 4 &&
-      sourceViewBox.every(Number.isFinite)
-    ) {
-      const [sourceX, sourceY, sourceWidth, sourceHeight] = sourceViewBox;
-      const viewportWidth = turnColWidth - 20;
-      const viewportHeight = entryHeight - 20;
-      svg.setAttribute(
-        'viewBox',
-        `${sourceX + (sourceWidth - viewportWidth) / 2} ${sourceY + (sourceHeight - viewportHeight) / 2} ${viewportWidth} ${viewportHeight}`
+    const svg = parseDrawing(entry.svg);
+    if (svg.childElementCount) {
+      if (!entry.openRally && entry.rn2WaypointIndex === undefined)
+        fitGeneratedTulip(svg, turnColWidth - 20, entryHeight - 20);
+      await paint(
+        svg,
+        turnX + 10,
+        y + headingHeight + 10,
+        turnColWidth - 20,
+        entryHeight - 20 - headingHeight
+      );
+    } else if (entry.openRally) {
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor('#666666');
+      pdf.setFontSize(14);
+      pdf.text(
+        '-',
+        turnX + turnColWidth / 2,
+        y + (entryHeight + headingHeight) / 2,
+        { align: 'center' }
       );
     }
-    svg.setAttribute('width', String(turnColWidth - 20));
-    svg.setAttribute('height', String(entryHeight - 20));
-    await pdf.svg(svg, {
-      x: unit(turnX + 10),
-      y: unit(y + 10),
-      width: unit(turnColWidth - 20),
-      height: unit(entryHeight - 20),
-    });
 
-    if (entry.rn2NotesSvg) {
-      const notes = new DOMParser().parseFromString(
-        safeSvg(entry.rn2NotesSvg),
-        'image/svg+xml'
-      ).documentElement;
-      await pdf.svg(notes, {
-        x: turnX + turnColWidth + 3,
-        y: y + 3,
-        width: 96,
-        height: 72,
-      });
-    } else if (entry.note) {
+    const notesSource = entry.notesSvg || entry.rn2NotesSvg;
+    const notes = notesSource && parseDrawing(notesSource);
+    const hasNotes = notes && notes.childElementCount > 0;
+    const noteMatches =
+      notes &&
+      notes.textContent?.replace(/\s+/g, '') === entry.note.replace(/\s+/g, '');
+    const text =
+      !hasNotes || (entry.notesSvg && !noteMatches) ? entry.note : '';
+    const height = entry.turn.bearing === undefined ? 93 : 72;
+    let textHeight = 0;
+    if (text) {
       pdf.setTextColor('#000000');
       pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      const allLines: string[] = pdf.splitTextToSize(entry.note, 92);
-      const lines = allLines.slice(0, 7);
-      if (allLines.length > 7) lines[6] = lines[6].slice(0, -3) + '...';
-      pdf.text(lines, unit(turnX + turnColWidth + 5), unit(y + 8), {
+      const available = hasNotes ? height / 2 : height;
+      let fontSize = 9;
+      let lines: string[];
+      do {
+        pdf.setFontSize(--fontSize);
+        lines = pdf.splitTextToSize(text.slice(0, 1000), 92);
+      } while (fontSize > 6 && lines.length * fontSize * 1.15 > available);
+      const limit = Math.floor(available / (fontSize * 1.15));
+      if (lines.length > limit) {
+        lines.length = limit;
+        lines[limit - 1] = lines[limit - 1].slice(0, -3) + '...';
+      }
+      textHeight = lines.length * fontSize * 1.15;
+      pdf.text(lines, infoX + 5, y + 5 + (hasNotes ? height - textHeight : 0), {
         baseline: 'top',
       });
     }
-    if (Number.isFinite(entry.turn.bearing)) {
-      const infoX = turnX + turnColWidth;
+    if (notes && hasNotes)
+      await paint(notes, infoX + 3, y + 3, 96, height - textHeight);
+    if (
+      entry.turn.bearing !== undefined &&
+      Number.isFinite(entry.turn.bearing)
+    ) {
       pdf.setFillColor('#000000');
       pdf.rect(
         unit(infoX),

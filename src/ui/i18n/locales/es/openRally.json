@@ -1,0 +1,18 @@
+{
+  "large": "OpenRally admite archivos de hasta 25 MB con hasta 20.000 entradas.",
+  "xml": "Documento GPX 1.1 no válido o inseguro.",
+  "version": "Versiones de OpenRally incompatibles o mezcladas. Usa Cross-Country 1.0.2 o un archivo 1.0.3 compatible.",
+  "units": "Faltan las unidades de distancia o son desconocidas.",
+  "empty": "Se necesita un roadbook terminado con al menos una entrada.",
+  "track": "Incluye un solo track GPX continuo u omítelo. Comprueba los puntos del track.",
+  "entry": "Entrada {{row}} · {{reason}}",
+  "position": "Comprueba las coordenadas. Las posiciones ficticias no permiten navegar.",
+  "distance": "Comprueba las distancias acumuladas. Cada entrada necesita una distancia única y creciente, sin reinicios.",
+  "drawing": "El dibujo no es válido, es externo o usa funciones no compatibles. Inserta un SVG, PNG o JPEG.",
+  "field": "El campo OpenRally «{{field}}» no es válido o no es compatible.",
+  "controls": "Revisa los controles antes de salir. No hay cronometraje, puntuación ni control de velocidad. Las coordenadas son visibles.",
+  "missing": "Entradas sin tulipa · {{count}}",
+  "statute": "Las distancias se mostrarán en unidades métricas.",
+  "metadata": "Los metadatos adicionales se conservan en el archivo sin mostrarse.",
+  "longNote": "Las notas largas pueden aparecer abreviadas en el PDF. Comprueba el original antes de salir."
+}

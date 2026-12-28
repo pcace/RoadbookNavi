@@ -9,6 +9,7 @@ import {
   exportGpx,
   exportGeojson,
   saveRn2,
+  saveOpenRally,
 } from '../../export';
 import { parseRoute } from '../../core/routeParser';
 import { detectTurns } from '../../core/turnDetection';
@@ -69,7 +70,9 @@ const toRouteSummary = (p: Project) => ({
   profile: p.profile,
   cached_brouterTrack_data: p.track,
   total_turns: p.entries.length,
+  isOpenRally: Boolean(p.openRally),
   distance_m:
+    p.openRally?.distance ??
     p.track?.features.reduce(
       (sum, f) =>
         sum +
@@ -79,7 +82,8 @@ const toRouteSummary = (p: Project) => ({
             0
         ),
       0
-    ) ?? null,
+    ) ??
+    null,
   created_at: p.updatedAt,
   updated_at: p.updatedAt,
 });
@@ -129,6 +133,7 @@ export async function fetchBrouterRoute(
   if (signal?.aborted) throw new DOMException('Abgebrochen', 'AbortError');
   if (params.routeId) {
     const found = await findLocalProject(params.routeId);
+    if (found.openRally) throw new Error(i18n.t('errors.openRallyReadOnly'));
     const p = { ...found, track: joinLegacyTrack(found.track) };
     if (
       p.track &&
@@ -262,12 +267,22 @@ export async function renderLocalRoadbook(
 export async function exportRoadbook(params: {
   routeId: string;
   exportType: string;
+  includeTrack?: boolean;
 }) {
   const found = ['gpx', 'geojson'].includes(params.exportType)
     ? await findLocalProject(params.routeId)
     : await ready(params.routeId);
   const p = { ...found, track: joinLegacyTrack(found.track) };
   if (params.exportType === 'rn2') await saveRn2(p);
+  else if (
+    params.exportType === 'openrally' ||
+    params.exportType === 'openrally-original'
+  )
+    await saveOpenRally(
+      p,
+      params.exportType === 'openrally-original',
+      params.includeTrack ?? true
+    );
   else if (params.exportType === 'gpx') await exportGpx(p);
   else if (params.exportType === 'geojson') await exportGeojson(p);
   else if (params.exportType === 'pdf') await exportPdf(p, 'a5');

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Box,
   Button,
+  Checkbox,
   CloseButton,
   Dialog,
   Heading,
@@ -32,9 +33,15 @@ import {
 import EmptyState from './EmptyState';
 import RouteItem from './RouteItem';
 import { filterAndSortRoutes } from './routeListOrder';
+import { RenameRouteDialog } from '../RenameRouteDialog';
+import { useSettings } from '../../stores/settingsStore';
+import { planningTemplate, planningOptions } from '../../utils/gpxParser';
+import { confirmAction } from '../../../files';
 
 const EXPORT_FORMATS = [
   ['rn2', 'RallyNavigator (*.rn2)'],
+  ['openrally', 'OpenRally (*.gpx)'],
+  ['openrally-original', 'routeBuilder:labels.openRallyOriginal'],
   ['pdf', 'routeBuilder:labels.pdfA5Portrait'],
   ['pdf-roll', 'routeBuilder:labels.pdfScroll'],
   ['gpx', 'GPX Track (*.gpx)'],
@@ -63,10 +70,14 @@ const RoutesList: React.FC = () => {
   const [routeProgress, setRouteProgress] = useState<
     Map<string, { text: string; percent?: number }>
   >(new Map());
-  const [selectedRouteForExport, setSelectedRouteForExport] = useState<
-    string | null
-  >(null);
+  const [selectedRouteForExport, setSelectedRouteForExport] =
+    useState<UserRoute | null>(null);
+  const [routeToRename, setRouteToRename] = useState<UserRoute | null>(null);
   const [exportFormat, setExportFormat] = useState('pdf');
+  const [includeTrack, setIncludeTrack] = useState(true);
+  const canIncludeTrack =
+    !selectedRouteForExport?.isOpenRally ||
+    Boolean(selectedRouteForExport.cached_brouterTrack_data);
   const [exportingRouteId, setExportingRouteId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -148,6 +159,34 @@ const RoutesList: React.FC = () => {
     navigate(buildRoutePlanningPath(route.id));
   };
 
+  const planCopy = (route: UserRoute) =>
+    runRouteAction(route.id, async () => {
+      const track = route.cached_brouterTrack_data;
+      if (
+        !track ||
+        !(await confirmAction(t('routeBuilder:dialogs.planCopy'), {
+          title: t('routeBuilder:actions.planCopy'),
+          okLabel: t('routeBuilder:actions.planCopy'),
+          cancelLabel: t('common.cancel'),
+        }))
+      )
+        return;
+      const { waypoints } = planningTemplate(track, planningOptions);
+      if (waypoints.length < 2)
+        throw new Error(t('diagnostics.routeNeedsCoordinates'));
+      const copy = await routesStore.saveRoute({
+        name: t('routeBuilder:labels.duplicateName', {
+          name: route.name,
+        }).slice(0, 300),
+        profile:
+          useSettings.getState().app.defaultRoutingProfile ?? 'Car-FastEco',
+        waypoints,
+      });
+      editRoute(copy);
+    }).catch(error =>
+      alert(getErrorMessage(error, t('errors.routeSaveError')))
+    );
+
   const deleteRoute = (routeId: string) =>
     runRouteAction(routeId, async () => {
       await Promise.all([
@@ -166,11 +205,15 @@ const RoutesList: React.FC = () => {
 
   const exportRoute = async () => {
     if (!selectedRouteForExport) return;
-    setExportingRouteId(selectedRouteForExport);
+    setExportingRouteId(selectedRouteForExport.id);
     try {
       await exportRoadbook({
-        routeId: selectedRouteForExport,
+        routeId: selectedRouteForExport.id,
         exportType: exportFormat,
+        includeTrack:
+          exportFormat === 'openrally'
+            ? includeTrack && canIncludeTrack
+            : undefined,
       });
       setSelectedRouteForExport(null);
     } catch (error) {
@@ -202,9 +245,13 @@ const RoutesList: React.FC = () => {
     <>
       <Box p={6} bg={bgColor} height="100%" overflow="auto">
         <Button mb={4} loading={importing} onClick={handleImport}>
-          {t('routeBuilder:labels.openRn2')}
+          {t('routeBuilder:labels.openRoadbook')}
         </Button>
-        {importMessage && <Text mb={4}>{importMessage}</Text>}
+        {importMessage && (
+          <Text role="status" mb={4}>
+            {importMessage}
+          </Text>
+        )}
 
         {routesStore.routes.length > 0 && (
           <>
@@ -269,7 +316,13 @@ const RoutesList: React.FC = () => {
                   }
                   onLoadAndNavigate={() => void openRoute(route)}
                   onEdit={() => editRoute(route)}
-                  onExport={() => setSelectedRouteForExport(route.id)}
+                  onRename={() => setRouteToRename(route)}
+                  onPlanningCopy={() => void planCopy(route)}
+                  onExport={() => {
+                    setExportFormat('pdf');
+                    setIncludeTrack(true);
+                    setSelectedRouteForExport(route);
+                  }}
                   onDelete={() => void deleteRoute(route.id)}
                 />
               );
@@ -277,6 +330,13 @@ const RoutesList: React.FC = () => {
           </VStack>
         )}
       </Box>
+
+      {routeToRename && (
+        <RenameRouteDialog
+          route={routeToRename}
+          onClose={() => setRouteToRename(null)}
+        />
+      )}
 
       <Dialog.Root
         open={selectedRouteForExport !== null}
@@ -301,7 +361,15 @@ const RoutesList: React.FC = () => {
                   }
                 >
                   <VStack align="stretch" gap={2}>
-                    {EXPORT_FORMATS.map(([value, label]) => (
+                    {EXPORT_FORMATS.filter(([value]) => {
+                      if (value === 'rn2')
+                        return !selectedRouteForExport?.isOpenRally;
+                      if (value === 'openrally-original')
+                        return selectedRouteForExport?.isOpenRally;
+                      if (value === 'gpx' || value === 'geojson')
+                        return selectedRouteForExport?.cached_brouterTrack_data;
+                      return true;
+                    }).map(([value, label]) => (
                       <RadioGroup.Item key={value} value={value}>
                         <RadioGroup.ItemHiddenInput />
                         <RadioGroup.ItemIndicator />
@@ -312,6 +380,39 @@ const RoutesList: React.FC = () => {
                     ))}
                   </VStack>
                 </RadioGroup.Root>
+                {exportFormat === 'openrally' && canIncludeTrack && (
+                  <Checkbox.Root
+                    mt={4}
+                    checked={includeTrack}
+                    disabled={exportingRouteId !== null}
+                    onCheckedChange={({ checked }) =>
+                      setIncludeTrack(checked === true)
+                    }
+                  >
+                    <Checkbox.HiddenInput />
+                    <Checkbox.Control>
+                      <Checkbox.Indicator />
+                    </Checkbox.Control>
+                    <Checkbox.Label>
+                      {t('routeBuilder:labels.includeTrack')}
+                    </Checkbox.Label>
+                  </Checkbox.Root>
+                )}
+                {exportFormat.startsWith('openrally') && (
+                  <Text mt={3} fontSize="sm">
+                    {t(
+                      exportFormat === 'openrally-original'
+                        ? 'routeBuilder:dialogs.originalSource'
+                        : 'routeBuilder:dialogs.shareOpenRally'
+                    )}{' '}
+                    {t(
+                      canIncludeTrack &&
+                        (exportFormat === 'openrally-original' || includeTrack)
+                        ? 'routeBuilder:dialogs.shareTrack'
+                        : 'routeBuilder:dialogs.noTrack'
+                    )}
+                  </Text>
+                )}
               </Dialog.Body>
               <Dialog.Footer>
                 <Button

@@ -39,7 +39,8 @@ import { CSS } from '@dnd-kit/utilities';
 import { useRouteBuilderColors } from '../../theme/colors';
 import { useAppStore } from '../../stores/appStore';
 import { useSettings } from '../../stores/settingsStore';
-import { useRoutesStore, type UserRoute } from '../../stores/routesStore';
+import { useRoutesStore } from '../../stores/routesStore';
+import { RenameRouteDialog } from '../RenameRouteDialog';
 import {
   buildRoutePlanningPath,
   getAppSectionFromPathname,
@@ -240,7 +241,6 @@ const RoutePointsList: React.FC = () => {
   const [isLandscape, setIsLandscape] = useState(false);
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [pendingRename, setPendingRename] = useState('');
   const [isSubmittingAction, setIsSubmittingAction] = useState(false);
   const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const searchBoxRef = useRef<HTMLDivElement>(null);
@@ -347,11 +347,13 @@ const RoutePointsList: React.FC = () => {
     items: nativeProfiles.map(value => ({ label: profileLabel(value), value })),
   });
 
-  const editableRoutes = [...routes].sort(
-    (left, right) =>
-      new Date(right.updated_at || right.created_at).getTime() -
-      new Date(left.updated_at || left.created_at).getTime()
-  );
+  const editableRoutes = routes
+    .filter(route => !route.isOpenRally)
+    .sort(
+      (left, right) =>
+        new Date(right.updated_at || right.created_at).getTime() -
+        new Date(left.updated_at || left.created_at).getTime()
+    );
 
   const routeSelectionOptions = createListCollection({
     items: [
@@ -450,45 +452,6 @@ const RoutePointsList: React.FC = () => {
     resetRouteBuilder();
     setRouteNameInput('');
     navigate(buildRoutePlanningPath(route.id));
-  };
-
-  const handleOpenRenameDialog = (route: UserRoute) => {
-    setPendingRename(route.name || routeNameInput || '');
-    setIsRenameDialogOpen(true);
-  };
-
-  const handleRenameRoute = async () => {
-    if (!currentEditableRoute) {
-      return;
-    }
-
-    const trimmedName = pendingRename.trim();
-    if (!trimmedName || isSubmittingAction) {
-      return;
-    }
-
-    try {
-      setIsSubmittingAction(true);
-      await routesStore.updateRoute(currentEditableRoute.id, {
-        name: trimmedName,
-      });
-      setRouteNameInput(trimmedName);
-      setIsRouteNameManuallySet(true);
-      setSelectedRouteName(trimmedName);
-
-      if (currentRouteId === currentEditableRoute.id) {
-        setCurrentRouteName(trimmedName);
-      }
-
-      setIsRenameDialogOpen(false);
-    } catch (error) {
-      console.error('Error renaming route:', error);
-      alert(
-        `${t('errors.routeRenameError')}: ${getErrorMessage(error, t('common.unknownError'))}`
-      );
-    } finally {
-      setIsSubmittingAction(false);
-    }
   };
 
   const handleDeleteRoute = async () => {
@@ -643,9 +606,7 @@ const RoutePointsList: React.FC = () => {
                       </Menu.Item>
                       <Menu.Item
                         value="rename"
-                        onClick={() =>
-                          handleOpenRenameDialog(currentEditableRoute)
-                        }
+                        onClick={() => setIsRenameDialogOpen(true)}
                         disabled={isSubmittingAction}
                       >
                         {t('routeBuilder:actions.renameRoute')}
@@ -953,68 +914,18 @@ const RoutePointsList: React.FC = () => {
         </Flex>
       </Box>
 
-      <Dialog.Root
-        open={isRenameDialogOpen}
-        onOpenChange={details => {
-          if (isSubmittingAction) {
-            return;
-          }
-
-          setIsRenameDialogOpen(details.open);
-        }}
-      >
-        <Portal>
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content>
-              <Dialog.Header>
-                <Dialog.Title>
-                  {t('routeBuilder:dialogs.renameTitle')}
-                </Dialog.Title>
-              </Dialog.Header>
-              <Dialog.Body>
-                <Input
-                  value={pendingRename}
-                  onChange={event => setPendingRename(event.target.value)}
-                  placeholder={t('routeBuilder:labels.roadbookName')}
-                  autoFocus
-                  onKeyDown={event => {
-                    if (event.key === 'Enter') {
-                      event.preventDefault();
-                      void handleRenameRoute();
-                    }
-                  }}
-                />
-              </Dialog.Body>
-              <Dialog.Footer>
-                <Button
-                  variant="outline"
-                  onClick={() => setIsRenameDialogOpen(false)}
-                  disabled={isSubmittingAction}
-                  mr={3}
-                >
-                  {t('common.cancel')}
-                </Button>
-                <Button
-                  colorScheme="blue"
-                  onClick={() => void handleRenameRoute()}
-                  loading={isSubmittingAction}
-                  disabled={!pendingRename.trim()}
-                >
-                  {t('common.save')}
-                </Button>
-              </Dialog.Footer>
-              <Dialog.CloseTrigger asChild>
-                <CloseButton
-                  aria-label={t('common.close')}
-                  size="sm"
-                  disabled={isSubmittingAction}
-                />
-              </Dialog.CloseTrigger>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Portal>
-      </Dialog.Root>
+      {isRenameDialogOpen && currentEditableRoute && (
+        <RenameRouteDialog
+          route={currentEditableRoute}
+          initialName={currentEditableRoute.name || routeNameInput}
+          onRenamed={name => {
+            setRouteNameInput(name);
+            setIsRouteNameManuallySet(true);
+            setSelectedRouteName(name);
+          }}
+          onClose={() => setIsRenameDialogOpen(false)}
+        />
+      )}
 
       <Dialog.Root
         open={isDeleteDialogOpen}
